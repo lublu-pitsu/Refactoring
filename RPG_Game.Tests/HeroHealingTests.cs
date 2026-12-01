@@ -1,6 +1,8 @@
 using RPG_Game.Characters.Heroes;
 using RPG_Game.Interfaces;
+using System.IO;
 using Xunit;
+using Moq;
 
 namespace RPG_Game.Tests;
 
@@ -124,5 +126,28 @@ public class HeroHealingTests
         ((IHealer)hero).Heal();
 
         Assert.Equal(hero.MaxHealth - dontHeal, hero.Health);
+    }
+
+    [Theory]
+    [InlineData("Druid")]      // класс
+    [InlineData("Shaman")]
+    [InlineData("Minstrel")]
+    public void Heal_Once_WritesExactlyOneMessage(string heroClass)
+    {
+        var originalOut = Console.Out;
+        var writer = new Mock<TextWriter> { CallBase = true };
+        try
+        {
+            var hero = CreateHero(heroClass);
+            Console.SetOut(writer.Object);
+
+            ((IHealer)hero).Heal();
+
+            writer.Verify(w => w.WriteLine(It.IsAny<string>()), Times.Once);
+        }
+        finally
+        {
+            Console.SetOut(originalOut);
+        }
     }
 }
