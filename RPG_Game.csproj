@@ -165,14 +165,6 @@
       <Content Include="Sounds\Spells\Shaman\Wrath_Of_Spirits_Impact.mp3">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </Content>
-      <None Remove="Sounds\Monsters\Leopard\Leopard_Attack.mp3" />
-      <Content Include="Sounds\Monsters\Leopard\Leopard_Attack.mp3">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <None Remove="Sounds\Monsters\Zombie\Zombie_Attack.mp3" />
-      <Content Include="Sounds\Monsters\Zombie\Zombie_Attack.mp3">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
       <None Remove="Sounds\Spells\Shaman\Wrath_Of_Heaven_Impact.mp3" />
       <Content Include="Sounds\Spells\Shaman\Wrath_Of_Heaven_Impact.mp3">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
