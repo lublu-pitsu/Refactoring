@@ -14,15 +14,14 @@ namespace RPG_Game.Characters.Heroes;
 /// Может применять магические атаки и восстанавливать здоровье союзников.
 /// </summary>
 public class Shaman(string name) 
-    : Hero(name, 
+    : HealerHero(name, 
             health:62,
             armor:18, 
             strength:13, 
             agility:18, 
             stamina:21, 
             intellect:22, 
-            spirit:29), 
-        IHealer
+            spirit:29)
 {
     protected override StatGrowth StatGrowth => new(1, 1, 2, 2, 3, 1,2);
     protected internal override string ClassName =>  "Шаман";
@@ -118,10 +117,8 @@ public class Shaman(string name)
                     },
                     Sound = new SpellSound("Sounds/Spells/Shaman/Wrath_Of_Heaven_Impact.mp3", "Sounds/Spells/Shaman/Wrath_Of_Heaven_Cast.mp3")
                 }];
-    
-    public int HealPower => (Intellect + Spirit)/2;
 
-    private BattleMessages Messages => new()
+    protected override BattleMessages HealingMessages => new()
     {
         HealMessages =
         {
@@ -137,10 +134,4 @@ public class Shaman(string name)
             "👻 Предки отвечают на зов шамана и даруют исцеление!"
         }
     };
-
-    public void Heal()
-    {
-        Messages.ShowHealMessage();
-        RestoreHealth(HealPower);
-    }
 }

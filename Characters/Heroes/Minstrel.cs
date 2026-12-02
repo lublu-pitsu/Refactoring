@@ -14,19 +14,18 @@ namespace RPG_Game.Characters.Heroes;
 /// Способен усиливать союзников, ослаблять противников и накладывать различные эффекты.
 /// </summary>
 public class Minstrel(string name) 
-    : Hero(name, 
+    : HealerHero(name, 
             health:58, 
             armor:15, 
             strength:12, 
             agility:22, 
             stamina:18, 
             intellect:20, 
-            spirit:27), 
-        IHealer
+            spirit:27)
 {
     protected internal override string ClassName =>  "Менестрель";
     protected override StatGrowth StatGrowth => new(1, 2, 1, 2, 3, 1,1);
-    public int HealPower => (Intellect + Strength)/2;
+    public override int HealPower => (Intellect + Strength)/2;
     public override Resources ResourceName => Resources.Ноты;
     protected override string NoResourceMessage => "Недостаточно нот!";
     public override int Resource { get; set; } = 100;
@@ -119,7 +118,7 @@ public class Minstrel(string name)
                     Sound = new SpellSound("Sounds/Spells/Minstrel/Song_Of_Destruction_Impact.mp3", "Sounds/Spells/Minstrel/Song_Of_Destruction_Cast.mp3")
                 }];
 
-    private BattleMessages Messages => new()
+    protected override BattleMessages HealingMessages => new()
     {
         HealMessages =
         {
@@ -135,10 +134,4 @@ public class Minstrel(string name)
             "🎵 Последняя нота песни возвращает союзнику жизненные силы!"
         }
     };
-    
-    public void Heal()
-    {
-        Messages.ShowHealMessage();
-        RestoreHealth(HealPower);
-    }
 }

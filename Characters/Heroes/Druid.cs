@@ -14,15 +14,14 @@ namespace RPG_Game.Characters.Heroes;
 /// Может использовать природную магию для атаки и восстановления здоровья.
 /// </summary>
 public class Druid(string name) 
-    : Hero(name, 
+    : HealerHero(name, 
             health:60, 
             armor:15, 
             strength:10, 
             agility:17, 
             stamina:20, 
             intellect:25, 
-            spirit:30), 
-        IHealer
+            spirit:30)
 {
     protected internal override string ClassName => "Друид";
     protected override StatGrowth StatGrowth => new(1, 1, 2, 3, 3, 1,2);
@@ -118,11 +117,9 @@ public class Druid(string name)
                     },
                     Sound = new SpellSound("Sounds/Spells/Druid/Awakening_Of_The_Ancient_Forest_Impact.mp3", "Sounds/Spells/Druid/Awakening_Of_The_Ancient_Forest_Cast.mp3")
                 }];
-    
-    public int HealPower => (Intellect + Spirit)/2;
 
 
-    private BattleMessages Messages => new()
+    protected override BattleMessages HealingMessages => new()
     {
         HealMessages =
         {
@@ -137,10 +134,4 @@ public class Druid(string name)
             "🌿 Древняя сила природы восстанавливает здоровье!"
         }
     };
-    
-    public void Heal()
-    {
-        Messages.ShowHealMessage();
-        RestoreHealth(HealPower);
-    }
 }
