@@ -93,12 +93,8 @@ public class BurningElemental(int monsterLevel)
     {
         var realDamage = damage ?? Damage;
         if (!IsAlive) return;
-        if (realDamage > target.Armor)
+        if (TryHit(target, realDamage))
         {
-            target.TakeDamage(realDamage);
-            Messages.ShowDamageMessage();
-            Console.WriteLine($"{Name} наносит {realDamage - target.Armor} урона {target.Name}!");
-            Console.WriteLine($"{target.Name}, здоровье {target.Health}/{target.MaxHealth}!");
             var fireAttack = new Random().Next(100) < FireChance;
             if (fireAttack)
             {
@@ -108,7 +104,6 @@ public class BurningElemental(int monsterLevel)
                 Console.WriteLine($"{target.Name}, здоровье {target.Health}/{target.MaxHealth}!");
             }
         }
-        else Messages.ShowMissMessage();
         Console.WriteLine();
     }
 }

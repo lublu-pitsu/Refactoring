@@ -48,6 +48,21 @@ public abstract class Monster(string name, int health, int armor, int damage, in
         Console.WriteLine();
     }
 
+    protected bool TryHit(Hero target, int realDamage)
+    {
+        if (realDamage <= target.Armor)
+        {
+            Messages.ShowMissMessage();
+            return false;
+        }
+
+        target.TakeDamage(realDamage);
+        Messages.ShowDamageMessage();
+        Console.WriteLine($"{Name} наносит {realDamage - target.Armor} урона {target.Name}!");
+        Console.WriteLine($"{target.Name}, здоровье {target.Health}/{target.MaxHealth}"!);
+        return true;
+    }
+
     protected virtual void TakeDamage(int damage) => base.TakeDamage(damage);
     
     /// <summary>

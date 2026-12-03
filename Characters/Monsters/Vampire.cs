@@ -92,17 +92,12 @@ public class Vampire(int monsterLevel)
     {
         var realDamage = damage ?? Damage;
         if (!IsAlive) return;
-        if (realDamage > target.Armor)
+        if (TryHit(target, realDamage))
         {
-            target.TakeDamage(realDamage);
-            Messages.ShowDamageMessage();
-            Console.WriteLine($"{Name} наносит {realDamage - target.Armor} урона {target.Name}!");
-            Console.WriteLine($"{target.Name}, здоровье {target.Health}/{target.MaxHealth}!");
             Messages.ShowSpecialMessage();
             Console.WriteLine($"🩸 Вампир вытянул жизненные силы героя и восстановил {realDamage - target.Armor} здоровья");
             Health += realDamage - target.Armor;
         }
-        else Messages.ShowMissMessage();
         Console.WriteLine();
     }
 }
