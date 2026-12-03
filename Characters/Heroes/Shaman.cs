@@ -30,26 +30,7 @@ public class Shaman(string name)
     public override int Resource { get; set; } = 100;
     public override int MaxResource { get; set; } = 100;
     public override List<Spell> LearnedSpells { get; set; } 
-        = [new("Бить голыми руками")
-            {
-                GetDamage = shaman => shaman.Strength,
-                Messages = new()
-                {
-                    DamageMessages =
-                    {
-                        "👊 Шаман атакует врага кулаком!",
-                        "💥 Шаман наносит противнику мощный удар!",
-                        "🥊 Шаман бросается в рукопашную атаку!"
-                    },
-                    MissMessages =
-                    {
-                        "👊 Шаман замахивается, но удар проходит мимо!",
-                        "💨 Шаман пытается ударить врага, но тот уклоняется!",
-                        "🥊 Шаман промахивается и едва не теряет равновесие!"
-                    }
-                },
-                Sound = new SpellSound("Sounds/Spells/Punch_Hit.mp3", "Sounds/Spells/Punch_Cast.mp3")
-            },
+        = [CommonSpells.Punch("Шаман"),
             new("Духовное пламя")
                 {
                     NeedResource = 15,

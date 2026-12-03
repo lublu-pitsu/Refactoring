@@ -29,26 +29,7 @@ public class Ranger(string name)
     public override int Resource { get; set; } = 100;
     public override int MaxResource { get; set; } = 100;
     public override List<Spell> LearnedSpells { get; set; } 
-        = [new("Бить голыми руками")
-            {
-                GetDamage = ranger => ranger.Strength,
-                Messages = new()
-                {
-                    DamageMessages =
-                    {
-                        "👊 Следопыт атакует врага кулаком!",
-                        "💥 Следопыт наносит противнику мощный удар!",
-                        "🥊 Следопыт бросается в рукопашную атаку!"
-                    },
-                    MissMessages =
-                    {
-                        "👊 Следопыт замахивается, но удар проходит мимо!",
-                        "💨 Следопыт пытается ударить врага, но тот уклоняется!",
-                        "🥊 Следопыт промахивается и едва не теряет равновесие!"
-                    }
-                },
-                Sound = new SpellSound("Sounds/Spells/Punch_Hit.mp3", "Sounds/Spells/Punch_Cast.mp3")
-            },
+        = [CommonSpells.Punch("Следопыт"),
             new("Меткий выстрел")
                 {
                     NeedResource = 15,

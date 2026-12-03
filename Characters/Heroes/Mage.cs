@@ -31,26 +31,7 @@ public class Mage(string name)
     protected internal override string ClassName =>  "Маг";
     protected override string NoResourceMessage => "Недостаточно маны!";
     public override List<Spell> LearnedSpells { get; set; } 
-        = [new("Бить голыми руками")
-            {
-                GetDamage = mage => mage.Strength,
-                Messages = new()
-                {
-                    DamageMessages =
-                    {
-                        "👊 Маг атакует врага кулаком!",
-                        "💥 Маг наносит противнику мощный удар!",
-                        "🥊 Маг бросается в рукопашную атаку!"
-                    },
-                    MissMessages =
-                    {
-                        "👊 Маг замахивается, но удар проходит мимо!",
-                        "💨 Маг пытается ударить врага, но тот уклоняется!",
-                        "🥊 Маг промахивается и едва не теряет равновесие!"
-                    }
-                },
-                Sound = new SpellSound("Sounds/Spells/Punch_Hit.mp3", "Sounds/Spells/Punch_Cast.mp3")
-            },
+        = [CommonSpells.Punch("Маг"),
             new("Ледяная стрела")
                 {
                     NeedResource = 15,

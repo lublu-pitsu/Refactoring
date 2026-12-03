@@ -31,26 +31,7 @@ public class Minstrel(string name)
     public override int Resource { get; set; } = 100;
     public override int MaxResource { get; set; } = 100;
    public override List<Spell> LearnedSpells { get; set; } 
-        = [new("Бить голыми руками")
-            {
-                GetDamage = minstrel  => minstrel .Strength,
-                Messages = new()
-                {
-                    DamageMessages =
-                    {
-                        "👊 Менестрель атакует врага кулаком!",
-                        "💥 Менестрель наносит противнику мощный удар!",
-                        "🥊 Менестрель бросается в рукопашную атаку!"
-                    },
-                    MissMessages =
-                    {
-                        "👊 Менестрель замахивается, но удар проходит мимо!",
-                        "💨 Менестрель пытается ударить врага, но тот уклоняется!",
-                        "🥊 Менестрель промахивается и едва не теряет равновесие!"
-                    }
-                },
-                Sound = new SpellSound("Sounds/Spells/Punch_Hit.mp3", "Sounds/Spells/Punch_Cast.mp3")
-            },
+        = [CommonSpells.Punch("Минестрель"),
             new("Резкая нота")
                 {
                     NeedResource = 10,

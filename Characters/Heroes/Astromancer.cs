@@ -30,26 +30,7 @@ public class Astromancer(string name)
     public override int Resource { get; set; } = 100;
     public override int MaxResource { get; set; } = 100;
     public override List<Spell> LearnedSpells { get; set; } 
-        = [new("Бить голыми руками")
-            {
-                GetDamage = astromancer => astromancer.Strength,
-                Messages = new()
-                {
-                    DamageMessages =
-                    {
-                        "👊 Астромант атакует врага кулаком!",
-                        "💥 Астромант наносит противнику мощный удар!",
-                        "🥊 Астромант бросается в рукопашную атаку!"
-                    },
-                    MissMessages =
-                    {
-                        "👊 Астромант замахивается, но удар проходит мимо!",
-                        "💨 Астромант пытается ударить врага, но тот уклоняется!",
-                        "🥊 Астромант промахивается и едва не теряет равновесие!"
-                    }
-                },
-                Sound = new SpellSound("Sounds/Spells/Punch_Hit.mp3", "Sounds/Spells/Punch_Cast.mp3")
-            },
+        = [CommonSpells.Punch("Астромант"),
             new("Астральный импульс")
             {
                     NeedResource = 15,

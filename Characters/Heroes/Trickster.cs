@@ -27,27 +27,7 @@ public class Trickster(string name)
     public override int Resource { get; set; } = 0;
     public override int MaxResource { get; set; } = 100;
     public override List<Spell> LearnedSpells { get; set; } 
-        = [new("Бить голыми руками")
-            {
-                GiveResource = 15,
-                GetDamage = trickster => trickster.Strength,
-                Messages = new()
-                {
-                    DamageMessages =
-                    {
-                        "👊 Циркач атакует врага кулаком!",
-                        "💥 Циркач наносит противнику мощный удар!",
-                        "🥊 Циркач бросается в рукопашную атаку!"
-                    },
-                    MissMessages =
-                    {
-                        "👊 Циркач замахивается, но удар проходит мимо!",
-                        "💨 Циркач пытается ударить врага, но тот уклоняется!",
-                        "🥊 Циркач промахивается и едва не теряет равновесие!"
-                    }
-                },
-                Sound = new SpellSound("Sounds/Spells/Punch_Hit.mp3", "Sounds/Spells/Punch_Cast.mp3")
-            },
+        = [CommonSpells.Punch("Пират", giveResource: 15),
             new("Жонглирование клинками")
                 {
                     GiveResource = 25,

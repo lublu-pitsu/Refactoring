@@ -30,26 +30,7 @@ public class Warlock(string name)
     public override int Resource { get; set; } = 100;
     public override int MaxResource { get; set; } = 100;
     public override List<Spell> LearnedSpells { get; set; } 
-        = [new("Бить голыми руками")
-            {
-                GetDamage = warlock => warlock.Strength,
-                Messages = new()
-                {
-                    DamageMessages =
-                    {
-                        "👊 Колдун атакует врага кулаком!",
-                        "💥 Колдун наносит противнику мощный удар!",
-                        "🥊 Колдун бросается в рукопашную атаку!"
-                    },
-                    MissMessages =
-                    {
-                        "👊 Колдун замахивается, но удар проходит мимо!",
-                        "💨 Колдун пытается ударить врага, но тот уклоняется!",
-                        "🥊 Колдун промахивается и едва не теряет равновесие!"
-                    }
-                },
-                Sound = new SpellSound("Sounds/Spells/Punch_Hit.mp3", "Sounds/Spells/Punch_Cast.mp3")
-            },
+        = [CommonSpells.Punch("Колдун"),
             new("Порча")
                 {
                     NeedResource = 15,

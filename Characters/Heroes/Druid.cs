@@ -30,26 +30,7 @@ public class Druid(string name)
     public override int Resource { get; set; } = 100;
     public override int MaxResource { get; set; } = 100;
     public override List<Spell> LearnedSpells { get; set; } 
-        = [new("Бить голыми руками")
-            {
-                GetDamage = druid => druid.Strength,
-                Messages = new()
-                {
-                    DamageMessages =
-                    {
-                        "👊 Друид атакует врага кулаком!",
-                        "💥 Друид наносит противнику мощный удар!",
-                        "🥊 Друид бросается в рукопашную атаку!"
-                    },
-                    MissMessages =
-                    {
-                        "👊 Друид замахивается, но удар проходит мимо!",
-                        "💨 Друид пытается ударить врага, но тот уклоняется!",
-                        "🥊 Друид промахивается и едва не теряет равновесие!"
-                    }
-                },
-                Sound = new SpellSound("Sounds/Spells/Punch_Hit.mp3", "Sounds/Spells/Punch_Cast.mp3")
-            },
+        = [CommonSpells.Punch("Друид"),
             new("Терновый хлыст")
             {
                     NeedResource = 15,

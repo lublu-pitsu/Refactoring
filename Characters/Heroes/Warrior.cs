@@ -28,27 +28,7 @@ public class Warrior(string name)
     public override int Resource { get; set; } = 0;
     public override int MaxResource { get; set; } = 100;
     public override List<Spell> LearnedSpells { get; set; } 
-        = [new("Бить голыми руками")
-            {
-                GiveResource = 15,
-                GetDamage = warrior => warrior.Strength,
-                Messages = new()
-                {
-                    DamageMessages =
-                    {
-                        "👊 Воин атакует врага кулаком!",
-                        "💥 Воин наносит противнику мощный удар!",
-                        "🥊 Воин бросается в рукопашную атаку!"
-                    },
-                    MissMessages =
-                    {
-                        "👊 Воин замахивается, но удар проходит мимо!",
-                        "💨 Воин пытается ударить врага, но тот уклоняется!",
-                        "🥊 Воин промахивается и едва не теряет равновесие!"
-                    }
-                },
-                Sound = new SpellSound("Sounds/Spells/Punch_Hit.mp3", "Sounds/Spells/Punch_Cast.mp3")
-            },
+        = [CommonSpells.Punch("Пират", giveResource: 15),
             new("Сильный удар")
                 {
                     GiveResource = 25,
