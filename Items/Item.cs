@@ -10,9 +10,9 @@ namespace RPG_Game.Items;
 public class Item(string name, string description, ItemTypes type, int price = 0)
 {
     public string Name { get; } = name;
-    public ItemTypes Type { get; set; } = type;
+    public ItemTypes Type { get; } = type;
     private string Description { get; } = description;
-    public int Price { get; set; } = price;
+    public int Price { get; } = price;
 
     /// <summary>
     /// Возвращает информацию о предмете:

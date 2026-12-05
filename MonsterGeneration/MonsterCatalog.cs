@@ -7,7 +7,7 @@ namespace RPG_Game.MonsterGeneration;
 /// </summary>
 public static class MonsterCatalog
 {
-    public static List<MonsterInfo> Monsters =
+    public static IReadOnlyList<MonsterInfo> Monsters { get; } =
     [
         new (1, 4, level => new Rat(level)),
         new (1, 5, level => new Goblin(level)),

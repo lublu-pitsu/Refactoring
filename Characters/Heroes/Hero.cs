@@ -47,7 +47,8 @@ public abstract class Hero : Character, IResourсeCharacter
         Level.LevelUp += OnLevelUp;
     }
     
-    public List<Item> Inventory { get; } = new ();
+    private readonly List<Item> _inventory = new();
+    public IReadOnlyList<Item> Inventory => _inventory; 
 
     protected internal abstract string ClassName { get; }
     protected abstract string NoResourceMessage { get; }
@@ -63,7 +64,7 @@ public abstract class Hero : Character, IResourсeCharacter
     /// </summary>
     internal void AddItem(Item item)
     {
-        Inventory.Add(item);
+        _inventory.Add(item);
         item.ShowDescription();
         Console.WriteLine($"{item.Name} добавлен в инвентарь");
         Console.WriteLine();
@@ -161,7 +162,7 @@ public abstract class Hero : Character, IResourсeCharacter
     /// <param name="_isForSelling">Указывает, удаляется ли предмет в связи с его продажей.</param>
     public void RemoveItem(Item item, bool _isForSelling = false)
     {
-        Inventory.Remove(item);
+        _inventory.Remove(item);
         if (!_isForSelling)
         {
             Console.WriteLine($"{item.Name} выброшен из рюкзака\n");
