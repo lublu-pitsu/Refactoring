@@ -20,6 +20,7 @@ public class Zombie(int monsterLevel)
         level: monsterLevel)
 {
     private const int RegenerationAmount = 10;
+    private const int RegenerationChance = 30;
 
     protected override BattleMessages Messages => new()
     {
@@ -100,7 +101,7 @@ public class Zombie(int monsterLevel)
     protected override void TakeDamage(int damage)
     {
         base.TakeDamage(damage);
-        if (damage <= Armor || new Random().Next(100) >= 30) return;
+        if (damage <= Armor || new Random().Next(100) >= RegenerationChance) return;
         Messages.ShowSpecialMessage();
         Console.WriteLine($"Восстанавлено {RegenerationAmount} здоровья!");
         Health += RegenerationAmount;

@@ -25,6 +25,7 @@ public abstract class Hero : Character, IResourсeCharacter
     protected virtual StatGrowth StatGrowth { get; }
 
     protected internal int Money { get; set; }
+    private const double OutOfCombatRegenShare = 0.02;
 
     public LevelProgress Level { get; } = new();
 
@@ -182,8 +183,8 @@ public abstract class Hero : Character, IResourсeCharacter
     /// </summary>
     public void RestorationOfInitialResourceAndHealth()
     {
-        var resourceForRestoration = (int)Math.Round(MaxResource*0.02);
-        var healthForRestoration = (int)Math.Round(MaxHealth*0.02);
+        var resourceForRestoration = (int)Math.Round(OutOfCombatRegenShare);
+        var healthForRestoration = (int)Math.Round(OutOfCombatRegenShare);
         Health += healthForRestoration;
         if(Health > MaxHealth) Health = MaxHealth;
         if (ClassName == "Пират" || ClassName == "Воин" || ClassName == "Циркач")

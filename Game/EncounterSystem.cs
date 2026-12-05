@@ -18,6 +18,8 @@ namespace RPG_Game.World;
 public static class EncounterSystem
 {
     private static Hero _hero;
+    private const int MinGold = 2;
+    private const int MaxGoldExclusive = 13;
     private static readonly List<Item> _travelItems =
     [
     new("Кривой рог",
@@ -188,7 +190,7 @@ public static class EncounterSystem
         switch (choice)
         {
             case < 33:
-                var gold = new Random().Next(2, 13);
+                var gold = new Random().Next(MinGold, MaxGoldExclusive);
                 if (_hero.Money<gold) gold = _hero.Money;
                 if (gold != 0)
                 {
@@ -251,7 +253,7 @@ public static class EncounterSystem
                 break;
             case < 100:
                 AdventureMessages.ShowGoldFoundMessage();
-                var gold = new Random().Next(2, 13);
+                var gold = new Random().Next(MinGold, MaxGoldExclusive);
                 _hero.AddMoney(gold);
                 Console.WriteLine(" +  " + gold + " золотых!");
                 break;

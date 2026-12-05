@@ -12,7 +12,8 @@ public class LevelProgress
     
     public int Experience { get; private set; } = 0;
 
-    private int ExperienceToNextLevel => Level*50;
+    private const int ExperiencePerLevel = 50;
+    private int ExperienceToNextLevel => Level * ExperiencePerLevel;
     public event Action? LevelUp;
     
     /// <summary>

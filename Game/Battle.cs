@@ -16,6 +16,7 @@ public class Battle
     private static Monster? _monster;
     private static bool _isBattleRunning;
     private static bool _isRoundRunning;
+    private const int EscapeChancePercent = 50;
     public void Start(Hero hero, Monster monster)
     {
         _hero = hero;
@@ -68,7 +69,7 @@ public class Battle
                 _isRoundRunning = false;
                 break;
             case 3:
-                if (new Random().Next(100) < 50)
+                if (new Random().Next(100) < EscapeChancePercent)
                 {
                     Console.WriteLine("Вам удалось сбежать!");
                     _isBattleRunning = false;
