@@ -200,29 +200,29 @@ public static class EncounterSystem
                 break;
             case < 66: //игрок теряет немного здоровья и теряет сознание
                 AdventureMessages.ShowKnockOutMessage();
-                var health1 = _hero.MaxHealth/10;
-                var lessHealth1 = new Random().Next(health1/2,health1*2);
-                if (lessHealth1 > _hero.Health) lessHealth1 = _hero.Health-1;
-                _hero.TakeDamage(lessHealth1, true);
-                Console.WriteLine(" - " + lessHealth1 + " здоровья!");
+                var knockOutBaseDamage = _hero.MaxHealth/10;
+                var knockOutDamage = new Random().Next(knockOutBaseDamage/2, knockOutBaseDamage*2);
+                if (knockOutDamage > _hero.Health) knockOutDamage = _hero.Health-1;
+                _hero.TakeDamage(knockOutDamage, true);
+                Console.WriteLine(" - " + knockOutDamage + " здоровья!");
                 Console.WriteLine("Потеря сознания будет длиться 10 секунд!");
                 Thread.Sleep(10000);
                 AdventureMessages.ShowAwakeMessage();
                 break;
             case < 100: //игрок теряет здоровье. Если здоровья остаётся 1, то он теряет сознание
                 AdventureMessages.ShowDamageMessage();
-                var health2 = _hero.MaxHealth/10;
-                var lessHealth2 = new Random().Next(health2/3,health2*3);
-                if (lessHealth2 > _hero.Health)
+                var woundBaseDamage = _hero.MaxHealth/10;
+                var woundDamage = new Random().Next(woundBaseDamage/3, woundBaseDamage*3);
+                if (woundDamage > _hero.Health)
                 {
-                    lessHealth2 = _hero.Health-1;
+                    woundDamage = _hero.Health-1;
                     AdventureMessages.ShowKnockOutMessage();
                     Console.WriteLine("Потеря сознания будет длиться 15 секунд!");
                     Thread.Sleep(15000);
                     AdventureMessages.ShowAwakeMessage();
                 }
-                _hero.TakeDamage(lessHealth2, true);
-                Console.WriteLine(" - " + lessHealth2 + " здоровья!");
+                _hero.TakeDamage(woundDamage, true);
+                Console.WriteLine(" - " + woundDamage + " здоровья!");
                 break;
         }
     }
