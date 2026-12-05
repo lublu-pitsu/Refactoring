@@ -73,7 +73,7 @@ public static class GameLoop
     /// </summary>
     private static void HandleTownMenuChoice(int choice)
     {
-        _hero.RestorationOfInitialResourceAndHealth();
+        _hero.RegenerateOutOfCombat();
         switch (choice)
         {
             case 1:
@@ -179,11 +179,11 @@ public static class GameLoop
         switch (choice)
         {
             case 1:
-                _hero.RestorationOfInitialResourceAndHealth();
+                _hero.RegenerateOutOfCombat();
                 _hero.DisplayCharacterStats();
                 break;
             case 2:
-                _hero.RestorationOfInitialResourceAndHealth();
+                _hero.RegenerateOutOfCombat();
                 _hero.ShowInventoryMenu();
                 break;
             case 3:
@@ -194,7 +194,7 @@ public static class GameLoop
                 _isCityActive = true;
                 while (_isCityActive)
                 {
-                    _hero.RestorationOfInitialResourceAndHealth();
+                    _hero.RegenerateOutOfCombat();
                     _hero.ShowTownMenu(HandleTownMenuChoice);
                 }
                 break;

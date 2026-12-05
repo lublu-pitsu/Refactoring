@@ -169,15 +169,15 @@ public static class EncounterSystem
                 MonsterEncounter();
                 break;
             case 2:
-                _hero.RestorationOfInitialResourceAndHealth();
+                _hero.RegenerateOutOfCombat();
                 BadEncounter(choice);
                 break;
             case 3:
-                _hero.RestorationOfInitialResourceAndHealth();
+                _hero.RegenerateOutOfCombat();
                 GoodEncounter(choice);
                 break;
             case 4:
-                _hero.RestorationOfInitialResourceAndHealth();
+                _hero.RegenerateOutOfCombat();
                 NeutralEncounter();
                 break;
         }

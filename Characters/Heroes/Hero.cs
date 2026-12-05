@@ -180,7 +180,7 @@ public abstract class Hero : Character, IResourceCharacter
     /// <summary>
     /// Восстанавливает начальное значение ресурса и здоровья во время спокойного путешествия игрока раз в ход
     /// </summary>
-    public void RestorationOfInitialResourceAndHealth()
+    public void RegenerateOutOfCombat()
     {
         var resourceForRestoration = (int)Math.Round(MaxResource*0.02);
         var healthForRestoration = (int)Math.Round(MaxHealth*0.02);
