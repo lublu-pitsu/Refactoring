@@ -158,11 +158,11 @@ public abstract class Hero : Character, IResourceCharacter
     /// Удаляет указанный предмет из инвентаря героя.
     /// </summary>
     /// <param name="item">Предмет, который необходимо удалить из инвентаря.</param>
-    /// <param name="_isForSelling">Указывает, удаляется ли предмет в связи с его продажей.</param>
-    public void RemoveItem(Item item, bool _isForSelling = false)
+    /// <param name="isForSelling">Указывает, удаляется ли предмет в связи с его продажей.</param>
+    public void RemoveItem(Item item, bool isForSelling = false)
     {
         Inventory.Remove(item);
-        if (!_isForSelling)
+        if (!isForSelling)
         {
             Console.WriteLine($"{item.Name} выброшен из рюкзака\n");
             return;
@@ -231,8 +231,8 @@ public abstract class Hero : Character, IResourceCharacter
     /// Выводит на экран список заклинаний с учётом режима отображения.
     /// </summary>
     /// <param name="spells">Список заклинаний для отображения.</param>
-    /// <param name="_isForLearning">Указывает, отображаются ли заклинания для изучения.</param>
-    public void ShowSpells(List<Spell> spells, bool _isForLearning = false)
+    /// <param name="isForLearning">Указывает, отображаются ли заклинания для изучения.</param>
+    public void ShowSpells(List<Spell> spells, bool isForLearning = false)
     {
         var counter = 0;
         foreach (var spell in spells)
@@ -248,7 +248,7 @@ public abstract class Hero : Character, IResourceCharacter
             Console.WriteLine(spell.NeedResource > 0
                 ? $"Требуется: {ResourceName} {spell.NeedResource}"
                 : $"Даёт: {ResourceName} {spell.GiveResource}");
-            if (_isForLearning) Console.WriteLine($"Стоимость обучения: {spell.NeedGold} зол.   (В наличии {Money} зол.)");
+            if (isForLearning) Console.WriteLine($"Стоимость обучения: {spell.NeedGold} зол.   (В наличии {Money} зол.)");
         }
     }
     
