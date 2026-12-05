@@ -86,18 +86,18 @@ public static class GameMenu
     /// </summary>
     public static int ShowAttackMenu(this Hero hero, Monster? monster)
     {
-        var counter = hero.LearnedSpells.Count + 1;
+        var backOption = hero.LearnedSpells.Count + 1;
         DisplayHeader(hero, monster);
         Console.WriteLine($"Каким заклинанием ты хочешь атаковать {monster.Name}?");
         Console.WriteLine();
-        for (int j = 0; j < counter - 1; j++)
+        for (var spellIndex = 0; spellIndex < hero.LearnedSpells.Count; spellIndex++)
         {
-            ShowSpellInformation(hero, monster, j);
+            ShowSpellInformation(hero, monster, spellIndex);
         }
 
-        Console.WriteLine($"{counter}. Назад");
-        int choice = InputValidator.GetValidInput(counter);
-        if (choice == counter) return -1;
+        Console.WriteLine($"{backOption}. Назад");
+        var choice = InputValidator.GetValidInput(backOption);
+        if (choice == backOption) return -1;
         return choice;
     }
 
