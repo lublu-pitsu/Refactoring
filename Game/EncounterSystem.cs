@@ -209,7 +209,7 @@ public static class EncounterSystem
                 Thread.Sleep(10000);
                 AdventureMessages.ShowAwakeMessage();
                 break;
-            case < 100: //игрок теряет здоровье. Если здоровья остаётся 1, то он теряет сознание
+            case < 100: // урон здоровью: больше остатка - остаётся 1 и потеря сознания, равен остатку - гибель
                 AdventureMessages.ShowDamageMessage();
                 var health2 = _hero.MaxHealth/10;
                 var lessHealth2 = new Random().Next(health2/3,health2*3);

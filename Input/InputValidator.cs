@@ -9,10 +9,10 @@ public static class InputValidator
 {
     
     /// <summary>
-    /// Проверяет введённое значение и возвращает число в допустимом диапазоне.
+    /// Запрашивает ввод, пока пользователь не введёт число из диапазона.
     /// </summary>
-    /// <param name="text">Строка, введённая пользователем.</param>
     /// <param name="max">Максимально допустимое значение.</param>
+    /// <param name="min">Минимально допустимое значение.</param>
     /// <returns>Корректное числовое значение.</returns>
     public static int GetValidInput(int max, int min = 1)
     {

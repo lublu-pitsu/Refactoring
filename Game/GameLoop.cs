@@ -77,18 +77,15 @@ public static class GameLoop
         switch (choice)
         {
             case 1:
-                // Посетить таверну
                 Console.WriteLine("Вы посетили таверну");
                 break;
             case 2:
-                // Пойти к аптекарю
                 Console.WriteLine("Вы пошли к аптекарю");
                 break;
             case 3:
                 VisitScrapDealer();
                 break;
             case 4:
-                // Прогуляться
                 Console.WriteLine("Вы прогуливаетесь по городу");
                 break;
             case 5:
