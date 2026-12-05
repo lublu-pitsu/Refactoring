@@ -6,7 +6,7 @@ namespace RPG_Game.Interfaces;
 /// Представляет персонажа, использующего особый игровой ресурс.
 /// Ресурс может использоваться для применения способностей и уникальных механик класса.
 /// </summary>
-public interface IResourсeCharacter
+public interface IResourceCharacter
 {
     Resources ResourceName { get; }
     int Resource { get; set; }

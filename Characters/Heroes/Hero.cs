@@ -14,7 +14,7 @@ namespace RPG_Game.Characters.Heroes;
 /// Представляет героя игры.
 /// Наследует общие свойства и поведение от класса Character.
 /// </summary>
-public abstract class Hero : Character, IResourсeCharacter
+public abstract class Hero : Character, IResourceCharacter
 {
     protected internal int Strength { get; protected set; }
     protected internal int Agility { get; set; }
@@ -91,7 +91,7 @@ public abstract class Hero : Character, IResourсeCharacter
                 Console.WriteLine($"{Name} наносит {Damage - target.Armor} урона {target.Name}!");
                 spell.Sound.PlayHitSound();
                 target.TakeDamage(Damage, ignoreArmor);
-                if (this is IResourсeCharacter user) user.RestoreResource(spell.GiveResource);
+                if (this is IResourceCharacter user) user.RestoreResource(spell.GiveResource);
             }
             else spell.Messages.ShowMissMessage();
         }
@@ -147,7 +147,7 @@ public abstract class Hero : Character, IResourсeCharacter
         Armor += level * StatGrowth.ArmorMultiplier;
         IncreaseMaxHealth(level*StatGrowth.StaminaMultiplier);
         RestoreFullHealth();
-        if (this is IResourсeCharacter user && user is not Ranger or Pirate)
+        if (this is IResourceCharacter user && user is not Ranger or Pirate)
         {
             user.IncreaseMaxResource(level*StatGrowth.ResourceMultiplier);
             user.RestoreFullResource();
