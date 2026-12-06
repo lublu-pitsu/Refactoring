@@ -18,6 +18,20 @@ public static class GameLoop
     private static bool _isRunning;
     private static bool _isCityActive;
 
+    private static readonly (string Name, Func<string, Hero> Create)[] HeroClasses =
+    [
+        ("Друид", name => new Druid(name)),
+        ("Следопыт", name => new Ranger(name)),
+        ("Маг", name => new Mage(name)),
+        ("Менестрель", name => new Minstrel(name)),
+        ("Астромант", name => new Astromancer(name)),
+        ("Пират", name => new Pirate(name)),
+        ("Шаман", name => new Shaman(name)),
+        ("Колдун", name => new Warlock(name)),
+        ("Воин", name => new Warrior(name)),
+        ("Циркач", name => new Trickster(name))
+    ];
+
     /// <summary>
     /// Создаёт нового персонажа игрока.
     /// Определяет выбранный класс героя и возвращает соответствующий объект.
@@ -26,32 +40,16 @@ public static class GameLoop
     {
         Console.Write("Введите имя героя: ");
         var heroName = Console.ReadLine();
+
         Console.WriteLine("Выберите класс героя:");
-        Console.WriteLine("1. Друид  2. Следопыт  3. Маг  4. Менестрель  5. Астромант  6. Пират  7. Шаман  8. Колдун  9. Воин  10. Циркач");
-        var choice = InputValidator.GetValidInput(10);
-        switch (choice)
+        for (int i = 0; i < HeroClasses.Length; i++)
         {
-            case 1:
-                return new Druid(heroName);
-            case 2:
-                return new Ranger(heroName);
-            case 3:
-                return new Mage(heroName);
-            case 4:
-                return new Minstrel(heroName);
-            case 5:
-                return new Astromancer(heroName);
-            case 6:
-                return new Pirate(heroName);
-            case 7:
-                return new Shaman(heroName);
-            case 8:
-                return new Warlock(heroName);
-            case 9:
-                return new Warrior(heroName);
-            default: 
-                return new Trickster(heroName);
+            Console.Write($"{i + 1}. {HeroClasses[i].Name}  ");
         }
+        Console.WriteLine();
+
+        var choice = InputValidator.GetValidInput(HeroClasses.Length);
+        return HeroClasses[choice - 1].Create(heroName);
     }
     
     public static void Start()
