@@ -4,6 +4,7 @@ using RPG_Game.Characters.Monsters;
 using RPG_Game.Input;
 using RPG_Game.Interfaces;
 using RPG_Game.Items;
+using RPG_Game.Enums;
 
 namespace RPG_Game.Game;
 
@@ -59,7 +60,7 @@ public static class GameMenu
     /// <summary>
     /// Отображает меню битвы.
     /// </summary>
-    public static void ShowBattleMenu(this Hero? hero, Monster? monster, Action<int> handleChoice)
+    public static TurnResult ShowBattleMenu(this Hero? hero, Monster? monster, Func<int, TurnResult> handleChoice)
     {
         DisplayHeader(hero, monster);
         Console.WriteLine($"Что ты хочешь сделать в битве c {monster.Name}, {hero.Name}?");
@@ -76,9 +77,10 @@ public static class GameMenu
         }
         else choice = InputValidator.GetValidInput(4);
 
-        handleChoice(choice);
+        var result = handleChoice(choice);
         Console.WriteLine("Нажми любую клавишу для продолжения...");
         Console.ReadKey();
+        return result;
     }
 
     /// <summary>
