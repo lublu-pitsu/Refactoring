@@ -2,6 +2,7 @@ using System;
 using RPG_Game.Characters.Heroes;
 using RPG_Game.Characters.Monsters;
 using RPG_Game.Interfaces;
+using RPG_Game.Enums;
 
 namespace RPG_Game.Game;
 
@@ -50,11 +51,11 @@ public class Battle
     /// Обрабатывает выбор игрока во время битвы
     /// и запускает соответствующее действие.
     /// </summary>
-    private static void HandleBattleChoice(int choice)
+    private static void HandleBattleChoice(BattleAction choice)
     {
         switch (choice)
         {
-            case 1:
+            case BattleAction.Attack:
                 var spellIndex = _hero.ShowAttackMenu(_monster)-1;
                 if (spellIndex >= 0)
                 {
@@ -63,11 +64,11 @@ public class Battle
                     _isRoundRunning = false;
                 }
                 break;
-            case 2:
+            case BattleAction.DrinkPotion:
                 Console.WriteLine("Выпить зелье");
                 _isRoundRunning = false;
                 break;
-            case 3:
+            case BattleAction.Flee:
                 if (new Random().Next(100) < 50)
                 {
                     Console.WriteLine("Вам удалось сбежать!");
@@ -79,11 +80,11 @@ public class Battle
                 }
                 _isRoundRunning = false;
                 break;
-            case 4:
+            case BattleAction.Wait:
                 Console.WriteLine($"{_hero!.Name} стоит и ничего не делает...");
                 _isRoundRunning = false;
                 break;
-            case 5:
+            case BattleAction.Heal:
                 if (_hero is IHealer healer) healer.Heal();
                 Console.WriteLine($"{_hero!.Name}, здоровье {_hero.Health}/{_hero.MaxHealth}!");
                 _isRoundRunning = false;

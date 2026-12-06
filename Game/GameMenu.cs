@@ -60,7 +60,7 @@ public static class GameMenu
     /// <summary>
     /// Отображает меню битвы.
     /// </summary>
-    public static void ShowBattleMenu(this Hero? hero, Monster? monster, Action<int> handleChoice)
+    public static void ShowBattleMenu(this Hero? hero, Monster? monster, Action<BattleAction> handleChoice)
     {
         DisplayHeader(hero, monster);
         Console.WriteLine($"Что ты хочешь сделать в битве c {monster.Name}, {hero.Name}?");
@@ -77,7 +77,7 @@ public static class GameMenu
         }
         else choice = InputValidator.GetValidInput(4);
 
-        handleChoice(choice);
+        handleChoice((BattleAction)choice);
         Console.WriteLine("Нажми любую клавишу для продолжения...");
         Console.ReadKey();
     }
