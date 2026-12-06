@@ -51,7 +51,6 @@ public abstract class Hero : Character, IResourсeCharacter
 
     protected internal abstract string ClassName { get; }
     protected abstract string NoResourceMessage { get; }
-    private int Damage { get; set; }
     public abstract Resources ResourceName { get; }
     public abstract int Resource { get; set; }
     public abstract int MaxResource { get; set; }
@@ -83,14 +82,14 @@ public abstract class Hero : Character, IResourсeCharacter
         if(Resource >= spell.NeedResource)
         {
             Resource -= spell.NeedResource;
-            Damage = spell.GetDamage(this);
+            var damage = spell.GetDamage(this);
             spell.Sound.PlayCastSound();
-            if (Damage > target.Armor)
+            if (damage > target.Armor)
             {
                 spell.Messages.ShowDamageMessage();
-                Console.WriteLine($"{Name} наносит {Damage - target.Armor} урона {target.Name}!");
+                Console.WriteLine($"{Name} наносит {damage - target.Armor} урона {target.Name}!");
                 spell.Sound.PlayHitSound();
-                target.TakeDamage(Damage, ignoreArmor);
+                target.TakeDamage(damage, ignoreArmor);
                 if (this is IResourсeCharacter user) user.RestoreResource(spell.GiveResource);
             }
             else spell.Messages.ShowMissMessage();
