@@ -188,11 +188,9 @@ public static class EncounterSystem
         switch (choice)
         {
             case < 33:
-                var gold = new Random().Next(2, 13);
-                if (_hero.Money<gold) gold = _hero.Money;
+                var gold = _hero.LoseMoney(new Random().Next(2, 13));
                 if (gold != 0)
                 {
-                    _hero.RemoveMoney(gold);
                     AdventureMessages.ShowGoldLossMessage();
                     Console.WriteLine(" - " + gold + " золотых!");
                 }

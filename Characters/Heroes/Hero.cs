@@ -176,6 +176,14 @@ public abstract class Hero : Character, IResourсeCharacter
     /// Отнимает деньги из кошелька героя
     /// </summary>
     protected internal void RemoveMoney(int money) => Money -= money;
+
+    /// <summary>Отнимает не больше, чем есть в кошельке, и возвращает значение отнятого.</summary>
+    protected internal int LoseMoney(int money)
+    {
+        var lost = Math.Min(money, Money);
+        RemoveMoney(lost);
+        return lost;
+    }
     
     /// <summary>
     /// Восстанавливает начальное значение ресурса и здоровья во время спокойного путешествия игрока раз в ход
