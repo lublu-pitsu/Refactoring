@@ -17,7 +17,6 @@ namespace RPG_Game.World;
 /// </summary>
 public static class EncounterSystem
 {
-    private static Hero _hero;
     private static readonly List<Item> _travelItems =
     [
     new("Кривой рог",
@@ -140,20 +139,20 @@ public static class EncounterSystem
     /// <summary>
     /// Создаёт нападение случайного монстра на героя
     /// </summary>
-    private static void MonsterEncounter()
+    private static void MonsterEncounter(Hero hero)
     {
-        var monster = GetRandomMonster(_hero.Level.Level);
+        var monster = GetRandomMonster(hero.Level.Level);
         Console.WriteLine($"Вам повстречался на пути {monster.Name}, {monster.Level} уровень");
         var battle = new Battle();
         battle.OnMonsterDefeated += monster =>
         {
             Console.WriteLine();
-            _hero.Level.AddExperience(monster.ExpReward);
+            hero.Level.AddExperience(monster.ExpReward);
             Console.WriteLine();
-            _hero.AddMoney(monster.GoldReward);
-            _hero.TakeLoot(monster);
+            hero.AddMoney(monster.GoldReward);
+            hero.TakeLoot(monster);
         };
-        battle.Start(_hero, monster);
+        battle.Start(hero, monster);
     }
 
     /// <summary>
@@ -161,38 +160,37 @@ public static class EncounterSystem
     /// </summary>
     public static void StartRandomEncounter(this Hero hero, int adventureNumber)
     {
-        _hero = hero;
         var choice = new Random().Next(100);
         switch (adventureNumber)
         {
             case 1:
-                MonsterEncounter();
+                MonsterEncounter(hero);
                 break;
             case 2:
-                _hero.RestorationOfInitialResourceAndHealth();
-                BadEncounter(choice);
+                hero.RestorationOfInitialResourceAndHealth();
+                BadEncounter(hero, choice);
                 break;
             case 3:
-                _hero.RestorationOfInitialResourceAndHealth();
-                GoodEncounter(choice);
+                hero.RestorationOfInitialResourceAndHealth();
+                GoodEncounter(hero, choice);
                 break;
             case 4:
-                _hero.RestorationOfInitialResourceAndHealth();
+                hero.RestorationOfInitialResourceAndHealth();
                 NeutralEncounter();
                 break;
         }
     }
     
-    private static void BadEncounter(int choice)
+    private static void BadEncounter(Hero hero, int choice)
     {
         switch (choice)
         {
             case < 33:
                 var gold = new Random().Next(2, 13);
-                if (_hero.Money<gold) gold = _hero.Money;
+                if (hero.Money<gold) gold = hero.Money;
                 if (gold != 0)
                 {
-                    _hero.RemoveMoney(gold);
+                    hero.RemoveMoney(gold);
                     AdventureMessages.ShowGoldLossMessage();
                     Console.WriteLine(" - " + gold + " золотых!");
                 }
@@ -200,10 +198,10 @@ public static class EncounterSystem
                 break;
             case < 66: //игрок теряет немного здоровья и теряет сознание
                 AdventureMessages.ShowKnockOutMessage();
-                var health1 = _hero.MaxHealth/10;
+                var health1 = hero.MaxHealth/10;
                 var lessHealth1 = new Random().Next(health1/2,health1*2);
-                if (lessHealth1 > _hero.Health) lessHealth1 = _hero.Health-1;
-                _hero.TakeDamage(lessHealth1, true);
+                if (lessHealth1 > hero.Health) lessHealth1 = hero.Health-1;
+                hero.TakeDamage(lessHealth1, true);
                 Console.WriteLine(" - " + lessHealth1 + " здоровья!");
                 Console.WriteLine("Потеря сознания будет длиться 10 секунд!");
                 Thread.Sleep(10000);
@@ -211,48 +209,48 @@ public static class EncounterSystem
                 break;
             case < 100: //игрок теряет здоровье. Если здоровья остаётся 1, то он теряет сознание
                 AdventureMessages.ShowDamageMessage();
-                var health2 = _hero.MaxHealth/10;
+                var health2 = hero.MaxHealth/10;
                 var lessHealth2 = new Random().Next(health2/3,health2*3);
-                if (lessHealth2 > _hero.Health)
+                if (lessHealth2 > hero.Health)
                 {
-                    lessHealth2 = _hero.Health-1;
+                    lessHealth2 = hero.Health-1;
                     AdventureMessages.ShowKnockOutMessage();
                     Console.WriteLine("Потеря сознания будет длиться 15 секунд!");
                     Thread.Sleep(15000);
                     AdventureMessages.ShowAwakeMessage();
                 }
-                _hero.TakeDamage(lessHealth2, true);
+                hero.TakeDamage(lessHealth2, true);
                 Console.WriteLine(" - " + lessHealth2 + " здоровья!");
                 break;
         }
     }
-    private static void GoodEncounter(int choice)
+    private static void GoodEncounter(Hero hero, int choice)
     {
         switch (choice)
         {
             case < 33:
-                if (_hero.Health == _hero.MaxHealth)
+                if (hero.Health == hero.MaxHealth)
                 {
                     AdventureMessages.ShowFullHealthHealMessage();
                     break;
                 }
                 AdventureMessages.ShowHealMessage();
-                var health = _hero.MaxHealth/10;
+                var health = hero.MaxHealth/10;
                 var healthForRestore = new Random().Next(health/2,health*2);
-                var needHealth = _hero.MaxHealth - _hero.Health;
+                var needHealth = hero.MaxHealth - hero.Health;
                 if (needHealth < healthForRestore) healthForRestore = needHealth;
                 Console.WriteLine(" + " + healthForRestore + " здоровья!");
-                _hero.RestoreHealth(healthForRestore);
+                hero.RestoreHealth(healthForRestore);
                 break;
             case < 66:
                 AdventureMessages.ShowItemMessage();
                 Item item = _travelItems[new Random().Next(_travelItems.Count)];
-                _hero.AddItem(item);
+                hero.AddItem(item);
                 break;
             case < 100:
                 AdventureMessages.ShowGoldFoundMessage();
                 var gold = new Random().Next(2, 13);
-                _hero.AddMoney(gold);
+                hero.AddMoney(gold);
                 Console.WriteLine(" +  " + gold + " золотых!");
                 break;
         }

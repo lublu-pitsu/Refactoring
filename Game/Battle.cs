@@ -13,34 +13,30 @@ namespace RPG_Game.Game;
 public class Battle
 {
     public event Action<Monster>? OnMonsterDefeated;
-    private static Hero? _hero;
-    private static Monster? _monster;
     public void Start(Hero hero, Monster monster)
     {
-        _hero = hero;
-        _monster = monster;
         Console.WriteLine("Начинается бой!");
-        Console.WriteLine($"{_hero.Name} против {_monster.Name}");
+        Console.WriteLine($"{hero.Name} против {monster.Name}");
         while (true)
         {
             Console.WriteLine("Нажмите любую клавишу для атаки");
             Console.ReadKey();
             TurnResult result;
-            do result = hero.ShowBattleMenu(_monster, HandleBattleChoice);
+            do result = hero.ShowBattleMenu(monster, choice => HandleBattleChoice(hero, monster, choice));
             while (result == TurnResult.NotSpent);
 
-            if (!_monster.IsAlive)
+            if (!monster.IsAlive)
             {
-                Console.WriteLine($"{_monster.Name} повержен!\t {_hero.Name} победил!");
-                OnMonsterDefeated?.Invoke(_monster);
+                Console.WriteLine($"{monster.Name} повержен!\t {hero.Name} победил!");
+                OnMonsterDefeated?.Invoke(monster);
                 break;
             }
             if (result == TurnResult.Escaped) break;
             Console.WriteLine();
-            _monster.Attack(_hero);
+            monster.Attack(hero);
             if (!hero.IsAlive)
             {
-                Console.WriteLine($"{_hero.Name} повержен!\t {_monster.Name} победил!");
+                Console.WriteLine($"{hero.Name} повержен!\t {monster.Name} победил!");
                 break;
             }
         }
@@ -50,15 +46,15 @@ public class Battle
     /// Обрабатывает выбор игрока во время битвы
     /// и запускает соответствующее действие.
     /// </summary>
-    private static TurnResult HandleBattleChoice(int choice)
+    private static TurnResult HandleBattleChoice(Hero hero, Monster monster, int choice)
     {
         switch (choice)
         {
             case 1:
-                var spellIndex = _hero.ShowAttackMenu(_monster)-1;
+                var spellIndex = hero.ShowAttackMenu(monster)-1;
                 if (spellIndex < 0) return TurnResult.NotSpent;
-                var spellForAttack = _hero.LearnedSpells[spellIndex];
-                _hero.Attack(_monster, spellForAttack);
+                var spellForAttack = hero.LearnedSpells[spellIndex];
+                hero.Attack(monster, spellForAttack);
                 return TurnResult.Spent;
             case 2:
                 Console.WriteLine("Выпить зелье");
@@ -72,11 +68,11 @@ public class Battle
                 Console.WriteLine("Вы попытались сбежать, но ничего не вышло!");
                 return TurnResult.Spent;
             case 4:
-                Console.WriteLine($"{_hero!.Name} стоит и ничего не делает...");
+                Console.WriteLine($"{hero.Name} стоит и ничего не делает...");
                 return TurnResult.Spent;
             case 5:
-                if (_hero is IHealer healer) healer.Heal();
-                Console.WriteLine($"{_hero!.Name}, здоровье {_hero.Health}/{_hero.MaxHealth}!");
+                if (hero is IHealer healer) healer.Heal();
+                Console.WriteLine($"{hero.Name}, здоровье {hero.Health}/{hero.MaxHealth}!");
                 return TurnResult.Spent;
             default:
                 return TurnResult.NotSpent;
