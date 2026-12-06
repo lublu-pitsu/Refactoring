@@ -236,11 +236,8 @@ public static class EncounterSystem
                 }
                 AdventureMessages.ShowHealMessage();
                 var health = _hero.MaxHealth/10;
-                var healthForRestore = new Random().Next(health/2,health*2);
-                var needHealth = _hero.MaxHealth - _hero.Health;
-                if (needHealth < healthForRestore) healthForRestore = needHealth;
-                Console.WriteLine(" + " + healthForRestore + " здоровья!");
-                _hero.RestoreHealth(healthForRestore);
+                var restored = _hero.RestoreHealthAndGetRestored(new Random().Next(health/2,health*2));
+                Console.WriteLine(" + " + restored + " здоровья!");
                 break;
             case < 66:
                 AdventureMessages.ShowItemMessage();

@@ -47,6 +47,14 @@ public abstract class Character(string name, int health, int armor)
         Health += amount;
         if (Health > MaxHealth) Health = MaxHealth;
     }
+
+    /// <summary>Лечит и возвращает, сколько здоровья реально восстановлено (с учётом максимума).</summary>
+    public int RestoreHealthAndGetRestored(int amount)
+    {
+        var before = Health;
+        RestoreHealth(amount);
+        return Health - before;
+    }
     
     /// <summary>
     /// Полностью восстанавливает здоровье указанного персонажа.
