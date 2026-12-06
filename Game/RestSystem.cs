@@ -20,13 +20,8 @@ public static class RestSystem
         Console.WriteLine($"{hero.Name} присаживается у костра и довольно вздыхает");
         Console.WriteLine("Отдых будет длиться 10 секунд!");
         Thread.Sleep(10000);
-        hero.RestoreFullHealth();
-        if (hero.ClassName != "Пират" && hero.ClassName != "Циркач"  && hero.ClassName != "Воин" && hero is IResourсeCharacter user)
-        {
-            user.RestoreFullResource();
-            Console.WriteLine($"Здоровье и {hero.ResourceName} {hero.Name} полностью восстановлены!");
-        }
-        else Console.WriteLine($"Здоровье {hero.Name} полностью восстановлено!");
-        
+        Console.WriteLine(hero.RestoreAfterRest()
+            ? $"Здоровье и {hero.ResourceName} {hero.Name} полностью восстановлены!"
+            : $"Здоровье {hero.Name} полностью восстановлено!");   
     }
 }

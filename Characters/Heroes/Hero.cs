@@ -263,5 +263,18 @@ public abstract class Hero : Character, IResourсeCharacter
         AddItem(item);
     }
     
-   
+    /// <summary>
+    /// Восстанавливает героя после отдыха.
+    /// </summary>
+    /// <returns>true, если вместе со здоровьем восстановлен ресурс.</returns>
+    public bool RestoreAfterRest()
+    {
+        RestoreFullHealth();
+        if (ClassName != "Пират" && ClassName != "Циркач" && ClassName != "Воин" && this is IResourсeCharacter user)
+        {
+            user.RestoreFullResource();
+            return true;
+        }
+        return false;
+    }
 }
