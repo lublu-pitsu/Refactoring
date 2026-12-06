@@ -159,24 +159,24 @@ public static class EncounterSystem
     /// <summary>
     /// Выбирает случайное приключения для героя
     /// </summary>
-    public static void StartRandomEncounter(this Hero hero, int adventureNumber)
+    public static void StartRandomEncounter(this Hero hero, AdventureType adventure)
     {
         _hero = hero;
         var choice = new Random().Next(100);
-        switch (adventureNumber)
+        switch (adventure)
         {
-            case 1:
+            case AdventureType.Monster:
                 MonsterEncounter();
                 break;
-            case 2:
+            case AdventureType.Bad:
                 _hero.RestorationOfInitialResourceAndHealth();
                 BadEncounter(choice);
                 break;
-            case 3:
+            case AdventureType.Good:
                 _hero.RestorationOfInitialResourceAndHealth();
                 GoodEncounter(choice);
                 break;
-            case 4:
+            case AdventureType.Neutral:
                 _hero.RestorationOfInitialResourceAndHealth();
                 NeutralEncounter();
                 break;

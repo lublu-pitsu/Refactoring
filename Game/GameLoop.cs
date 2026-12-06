@@ -201,7 +201,7 @@ public static class GameLoop
             case MainMenuOption.Adventure:
                 _hero.DisplayHeader();
                 var random =  new Random();
-                _hero.StartRandomEncounter(random.Next(1, 4));
+                _hero.StartRandomEncounter((AdventureType)random.Next(1, 4));
                 break;
             case MainMenuOption.Exit:
                 _isRunning = false;
