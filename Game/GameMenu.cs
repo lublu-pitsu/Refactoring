@@ -136,7 +136,7 @@ public static class GameMenu
     /// <summary>
     /// Отображает меню города и обрабатывает выбор игрока.
     /// </summary>
-    public static void ShowTownMenu(this Hero hero, Action<int> handleChoice)
+    public static bool ShowTownMenu(this Hero hero, Func<int, bool> handleChoice)
     {
         Console.Clear();
         hero.DisplayHeader();
@@ -149,6 +149,6 @@ public static class GameMenu
         Console.WriteLine("5. Зайти к наставнику");
         Console.WriteLine("6. Выйти из города");
         var choice = InputValidator.GetValidInput(6);
-        handleChoice(choice);
+        return handleChoice(choice);
     }
 }

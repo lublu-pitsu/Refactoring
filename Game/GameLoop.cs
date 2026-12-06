@@ -16,7 +16,6 @@ public static class GameLoop
 {
     private static Hero _hero;
     private static bool _isRunning;
-    private static bool _isCityActive;
 
     /// <summary>
     /// Создаёт нового персонажа игрока.
@@ -71,7 +70,7 @@ public static class GameLoop
     /// Обрабатывает выбор игрока из меню города
     /// и запускает соответствующее действие.
     /// </summary>
-    private static void HandleTownMenuChoice(int choice)
+    private static bool HandleTownMenuChoice(int choice)
     {
         _hero.RestorationOfInitialResourceAndHealth();
         switch (choice)
@@ -96,11 +95,11 @@ public static class GameLoop
                 break;
             case 6:
                 Console.WriteLine($"{_hero.Name} выходит из города");
-                _isCityActive = false;
                 break;
         }
         Console.WriteLine("Нажми любую клавишу для продолжения...");
         Console.ReadKey();
+        return choice != 6;
     }
 
     /// <summary>
@@ -191,12 +190,12 @@ public static class GameLoop
                 _hero.HaveRest();
                 break;
             case 4:
-                _isCityActive = true;
-                while (_isCityActive)
+                bool stayInTown;
+                do
                 {
                     _hero.RestorationOfInitialResourceAndHealth();
-                    _hero.ShowTownMenu(HandleTownMenuChoice);
-                }
+                    stayInTown = _hero.ShowTownMenu(HandleTownMenuChoice);
+                } while (stayInTown);
                 break;
             case 5:
                 _hero.DisplayHeader();
