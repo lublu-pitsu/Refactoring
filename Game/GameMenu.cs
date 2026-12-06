@@ -4,6 +4,7 @@ using RPG_Game.Characters.Monsters;
 using RPG_Game.Input;
 using RPG_Game.Interfaces;
 using RPG_Game.Items;
+using RPG_Game.Enums;
 
 namespace RPG_Game.Game;
 
@@ -15,7 +16,7 @@ public static class GameMenu
     /// <summary>
     /// Отображает главное меню игры.
     /// </summary>
-    public static void ShowMainMenu(this Hero hero, Action<int> handleChoice)
+    public static void ShowMainMenu(this Hero hero, Action<MainMenuOption> handleChoice)
     {
         DisplayHeader(hero);
         Console.WriteLine($"Что ты хочешь сделать сейчас {hero.Name}?");
@@ -26,7 +27,7 @@ public static class GameMenu
         Console.WriteLine("5. Отправиться навстречу приключениям");
         Console.WriteLine("6. Выйти из игры");
 
-        var choice = InputValidator.GetValidInput(6);
+        var choice = (MainMenuOption)InputValidator.GetValidInput(6);
         handleChoice(choice);
     }
 

@@ -174,23 +174,23 @@ public static class GameLoop
     /// Обрабатывает выбор игрока из главного меню
     /// и запускает соответствующее действие.
     /// </summary>
-    private static void HandleMainMenuChoice(int choice)
+    private static void HandleMainMenuChoice(MainMenuOption choice)
     {
         switch (choice)
         {
-            case 1:
+            case MainMenuOption.HeroCard:
                 _hero.RestorationOfInitialResourceAndHealth();
                 _hero.DisplayCharacterStats();
                 break;
-            case 2:
+            case MainMenuOption.Inventory:
                 _hero.RestorationOfInitialResourceAndHealth();
                 _hero.ShowInventoryMenu();
                 break;
-            case 3:
+            case MainMenuOption.Rest:
                 _hero.DisplayHeader();
                 _hero.HaveRest();
                 break;
-            case 4:
+            case MainMenuOption.Town:
                 _isCityActive = true;
                 while (_isCityActive)
                 {
@@ -198,12 +198,12 @@ public static class GameLoop
                     _hero.ShowTownMenu(HandleTownMenuChoice);
                 }
                 break;
-            case 5:
+            case MainMenuOption.Adventure:
                 _hero.DisplayHeader();
                 var random =  new Random();
                 _hero.StartRandomEncounter(random.Next(1, 4));
                 break;
-            case 6:
+            case MainMenuOption.Exit:
                 _isRunning = false;
                 break;
         }
