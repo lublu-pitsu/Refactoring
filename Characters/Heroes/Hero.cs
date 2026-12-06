@@ -80,22 +80,24 @@ public abstract class Hero : Character, IResourсeCharacter
     /// </summary>
     protected internal void Attack(Monster target, Spell? spell, bool ignoreArmor = false)
     {
-        if(Resource >= spell.NeedResource)
+        if (Resource < spell.NeedResource)
         {
-            Resource -= spell.NeedResource;
-            Damage = spell.GetDamage(this);
-            spell.Sound.PlayCastSound();
-            if (Damage > target.Armor)
-            {
-                spell.Messages.ShowDamageMessage();
-                Console.WriteLine($"{Name} наносит {Damage - target.Armor} урона {target.Name}!");
-                spell.Sound.PlayHitSound();
-                target.TakeDamage(Damage, ignoreArmor);
-                if (this is IResourсeCharacter user) user.RestoreResource(spell.GiveResource);
-            }
-            else spell.Messages.ShowMissMessage();
+            Console.WriteLine(NoResourceMessage);
+            return;
         }
-        else Console.WriteLine(NoResourceMessage);
+        Resource -= spell.NeedResource;
+        var damage = spell.GetDamage(this);
+        spell.Sound.PlayCastSound();
+        if (damage <= target.Armor)
+        {
+            spell.Messages.ShowMissMessage();
+            return;
+        }
+        spell.Messages.ShowDamageMessage();
+        Console.WriteLine($"{Name} наносит {damage - target.Armor} урона {target.Name}!");
+        spell.Sound.PlayHitSound();
+        target.TakeDamage(damage, ignoreArmor);
+        if (this is IResourсeCharacter user) user.RestoreResource(spell.GiveResource);
     }
 
     /// <summary>
