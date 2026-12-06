@@ -250,31 +250,42 @@ public static class EncounterSystem
         switch (choice)
         {
             case < 33:
-                if (_hero.Health == _hero.MaxHealth)
-                {
-                    AdventureMessages.ShowFullHealthHealMessage();
-                    break;
-                }
-                AdventureMessages.ShowHealMessage();
-                var health = _hero.MaxHealth/10;
-                var healthForRestore = new Random().Next(health/2,health*2);
-                var needHealth = _hero.MaxHealth - _hero.Health;
-                if (needHealth < healthForRestore) healthForRestore = needHealth;
-                Console.WriteLine(" + " + healthForRestore + " здоровья!");
-                _hero.RestoreHealth(healthForRestore);
+                HealOnRoad();
                 break;
             case < 66:
-                AdventureMessages.ShowItemMessage();
-                Item item = _travelItems[new Random().Next(_travelItems.Count)];
-                _hero.AddItem(item);
+                FindItem();
                 break;
             case < 100:
-                AdventureMessages.ShowGoldFoundMessage();
-                var gold = new Random().Next(2, 13);
-                _hero.AddMoney(gold);
-                Console.WriteLine(" +  " + gold + " золотых!");
+                FindGold();
                 break;
         }
+    }
+    public static void HealOnRoad()
+    {
+        if (_hero.Health == _hero.MaxHealth)
+        {
+            AdventureMessages.ShowFullHealthHealMessage();
+            return;
+        }
+        AdventureMessages.ShowHealMessage();
+        var health = _hero.MaxHealth/10;
+        var healthForRestore = new Random().Next(health/2,health*2);
+        var needHealth = _hero.MaxHealth - _hero.Health;
+        if (needHealth < healthForRestore) healthForRestore = needHealth;
+        Console.WriteLine(" + " + healthForRestore + " здоровья!");
+        _hero.RestoreHealth(healthForRestore);
+    }
+    public static void FindItem()
+    {
+        AdventureMessages.ShowItemMessage();
+        _hero.AddItem(_travelItems[new Random().Next(_travelItems.Count)]);
+    }
+    public static void FindGold()
+    {
+        AdventureMessages.ShowGoldFoundMessage();
+        var gold = new Random().Next(2, 13);
+        _hero.AddMoney(gold);
+        Console.WriteLine(" +  " + gold + " золотых!");
     }
     private static void NeutralEncounter() => AdventureMessages.ShowTravelMessage();
 }
