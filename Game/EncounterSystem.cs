@@ -188,44 +188,63 @@ public static class EncounterSystem
         switch (choice)
         {
             case < 33:
-                var gold = new Random().Next(2, 13);
-                if (_hero.Money<gold) gold = _hero.Money;
-                if (gold != 0)
-                {
-                    _hero.RemoveMoney(gold);
-                    AdventureMessages.ShowGoldLossMessage();
-                    Console.WriteLine(" - " + gold + " золотых!");
-                }
-                else AdventureMessages.ShowGoldLossAttemptMessage();
+                LoseGold();
                 break;
             case < 66: //игрок теряет немного здоровья и теряет сознание
-                AdventureMessages.ShowKnockOutMessage();
-                var health1 = _hero.MaxHealth/10;
-                var lessHealth1 = new Random().Next(health1/2,health1*2);
-                if (lessHealth1 > _hero.Health) lessHealth1 = _hero.Health-1;
-                _hero.TakeDamage(lessHealth1, true);
-                Console.WriteLine(" - " + lessHealth1 + " здоровья!");
-                Console.WriteLine("Потеря сознания будет длиться 10 секунд!");
-                Thread.Sleep(10000);
-                AdventureMessages.ShowAwakeMessage();
+                KnockOut();
                 break;
             case < 100: //игрок теряет здоровье. Если здоровья остаётся 1, то он теряет сознание
-                AdventureMessages.ShowDamageMessage();
-                var health2 = _hero.MaxHealth/10;
-                var lessHealth2 = new Random().Next(health2/3,health2*3);
-                if (lessHealth2 > _hero.Health)
-                {
-                    lessHealth2 = _hero.Health-1;
-                    AdventureMessages.ShowKnockOutMessage();
-                    Console.WriteLine("Потеря сознания будет длиться 15 секунд!");
-                    Thread.Sleep(15000);
-                    AdventureMessages.ShowAwakeMessage();
-                }
-                _hero.TakeDamage(lessHealth2, true);
-                Console.WriteLine(" - " + lessHealth2 + " здоровья!");
+                TakeWound();
                 break;
         }
     }
+
+    public static void LoseGold()
+    {
+        var gold = new Random().Next(2, 13);
+        if (_hero.Money<gold) gold = _hero.Money;
+        if (gold != 0)
+        {
+            _hero.RemoveMoney(gold);
+            AdventureMessages.ShowGoldLossMessage();
+            Console.WriteLine(" - " + gold + " золотых!");
+        }
+        else AdventureMessages.ShowGoldLossAttemptMessage();
+    }
+
+    public static void KnockOut()
+    {
+        AdventureMessages.ShowKnockOutMessage();
+        var health1 = _hero.MaxHealth/10;
+        var lessHealth1 = new Random().Next(health1/2,health1*2);
+        if (lessHealth1 > _hero.Health) lessHealth1 = _hero.Health-1;
+        _hero.TakeDamage(lessHealth1, true);
+        Console.WriteLine(" - " + lessHealth1 + " здоровья!");
+        LoseConsciousness(10);
+    }
+
+    public static void TakeWound()
+    {
+        AdventureMessages.ShowDamageMessage();
+        var health2 = _hero.MaxHealth/10;
+        var lessHealth2 = new Random().Next(health2/3,health2*3);
+        if (lessHealth2 > _hero.Health)
+        {
+            lessHealth2 = _hero.Health-1;
+            AdventureMessages.ShowKnockOutMessage();
+            LoseConsciousness(15);
+        }
+        _hero.TakeDamage(lessHealth2, true);
+        Console.WriteLine(" - " + lessHealth2 + " здоровья!");
+    }
+
+    private static void LoseConsciousness(int seconds)
+    {
+        Console.WriteLine($"Потеря сознания будет длиться {seconds} секунд!");
+        Thread.Sleep(seconds * 1000);
+        AdventureMessages.ShowAwakeMessage();
+    }
+
     private static void GoodEncounter(int choice)
     {
         switch (choice)
