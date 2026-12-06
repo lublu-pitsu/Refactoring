@@ -55,39 +55,51 @@ public class Battle
         switch (choice)
         {
             case 1:
-                var spellIndex = _hero.ShowAttackMenu(_monster)-1;
-                if (spellIndex >= 0)
-                {
-                    var spellForAttack = _hero.LearnedSpells[spellIndex];
-                    _hero.Attack(_monster, spellForAttack);
-                    _isRoundRunning = false;
-                }
+                AttackWithChosenSpell();
                 break;
             case 2:
                 Console.WriteLine("Выпить зелье");
                 _isRoundRunning = false;
                 break;
             case 3:
-                if (new Random().Next(100) < 50)
-                {
-                    Console.WriteLine("Вам удалось сбежать!");
-                    _isBattleRunning = false;
-                }
-                else
-                {
-                    Console.WriteLine("Вы попытались сбежать, но ничего не вышло!");
-                }
-                _isRoundRunning = false;
+                TryToFlee();
                 break;
             case 4:
                 Console.WriteLine($"{_hero!.Name} стоит и ничего не делает...");
                 _isRoundRunning = false;
                 break;
             case 5:
-                if (_hero is IHealer healer) healer.Heal();
-                Console.WriteLine($"{_hero!.Name}, здоровье {_hero.Health}/{_hero.MaxHealth}!");
-                _isRoundRunning = false;
+                HealSelf();
                 break;
         }
+    }
+
+    private static void AttackWithChosenSpell()
+    {
+        var spellIndex = _hero.ShowAttackMenu(_monster) - 1;
+        if (spellIndex < 0) return;
+        _hero.Attack(_monster, _hero.LearnedSpells[spellIndex]);
+        _isRoundRunning = false;
+    }
+
+    private static void TryToFlee()
+    {
+        if (new Random().Next(100) < 50)
+        {
+            Console.WriteLine("Вам удалось сбежать!");
+            _isBattleRunning = false;
+        }
+        else
+        {
+            Console.WriteLine("Вы попытались сбежать, но ничего не вышло!");
+        }
+        _isRoundRunning = false;
+    }
+
+    private static void HealSelf()
+    {
+        if (_hero is IHealer healer) healer.Heal();
+        Console.WriteLine($"{_hero!.Name}, здоровье {_hero.Health}/{_hero.MaxHealth}!");
+        _isRoundRunning = false;
     }
 }
