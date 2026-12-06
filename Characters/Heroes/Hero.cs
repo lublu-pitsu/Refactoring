@@ -240,16 +240,21 @@ public abstract class Hero : Character, IResourсeCharacter
             counter++;
             Console.Write($"{counter}. {spell.SpellName}   ");
             Console.Write($"Наносит урона: {spell.GetDamage(this)}   ");
-            if (spell is { NeedResource: 0, GiveResource: 0 })
-            {
-                Console.WriteLine();
-                continue;
-            }
-            Console.WriteLine(spell.NeedResource > 0
-                ? $"Требуется: {ResourceName} {spell.NeedResource}"
-                : $"Даёт: {ResourceName} {spell.GiveResource}");
-            if (_isForLearning) Console.WriteLine($"Стоимость обучения: {spell.NeedGold} зол.   (В наличии {Money} зол.)");
+            ShowResourceInfo(spell, _isForLearning);
         }
+    }
+
+    private void ShowResourceInfo(Spell spell, bool _isForLearning)
+    {
+        if (spell is { NeedResource: 0, GiveResource: 0 })
+        {
+            Console.WriteLine();
+            return;
+        }
+        Console.WriteLine(spell.NeedResource > 0
+            ? $"Требуется: {ResourceName} {spell.NeedResource}"
+            : $"Даёт: {ResourceName} {spell.GiveResource}");
+        if (_isForLearning) Console.WriteLine($"Стоимость обучения: {spell.NeedGold} зол.   (В наличии {Money} зол.)");
     }
     
     /// <summary>
