@@ -126,9 +126,7 @@ public static class GameMenu
         {
             Console.Write($"   ({hero.ResourceName}: {hero.LearnedSpells[index].NeedResource})");
         }
-        var minDamage = hero.LearnedSpells[index].GetDamage(hero) - monster.Armor;
-        if (minDamage < 0) minDamage = 0;
-        Console.WriteLine($"   Урон: {minDamage}");
+        Console.WriteLine($"   Урон: {hero.LearnedSpells[index].GetDamageAgainst(hero, monster.Armor)}");
     }
 
     /// <summary>
