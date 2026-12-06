@@ -71,30 +71,30 @@ public static class GameLoop
     /// Обрабатывает выбор игрока из меню города
     /// и запускает соответствующее действие.
     /// </summary>
-    private static void HandleTownMenuChoice(int choice)
+    private static void HandleTownMenuChoice(TownMenuOption choice)
     {
         _hero.RestorationOfInitialResourceAndHealth();
         switch (choice)
         {
-            case 1:
+            case TownMenuOption.Tavern:
                 // Посетить таверну
                 Console.WriteLine("Вы посетили таверну");
                 break;
-            case 2:
+            case TownMenuOption.Apothecary:
                 // Пойти к аптекарю
                 Console.WriteLine("Вы пошли к аптекарю");
                 break;
-            case 3:
+            case TownMenuOption.ScrapDealer:
                 VisitScrapDealer();
                 break;
-            case 4:
+            case TownMenuOption.Walk:
                 // Прогуляться
                 Console.WriteLine("Вы прогуливаетесь по городу");
                 break;
-            case 5:
+            case TownMenuOption.Mentor:
                 VisitMentor();
                 break;
-            case 6:
+            case TownMenuOption.Leave:
                 Console.WriteLine($"{_hero.Name} выходит из города");
                 _isCityActive = false;
                 break;
