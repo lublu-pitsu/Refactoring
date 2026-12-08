@@ -55,7 +55,7 @@ public abstract class Hero : Character, IResourсeCharacter
     private int Damage { get; set; }
     public abstract Resources ResourceName { get; }
     public abstract int Resource { get; set; }
-    public abstract int MaxResource { get; set; }
+    public int MaxResource { get; set; } = 100;
     public abstract List<Spell> LearnedSpells  { get; set; }
     public abstract List<Spell> SpellsToLearn  { get; set; }
 

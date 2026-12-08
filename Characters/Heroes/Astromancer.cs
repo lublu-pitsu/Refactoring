@@ -28,7 +28,6 @@ public class Astromancer(string name)
     protected override string NoResourceMessage => "Недостаточно эфира!";
     public override Resources ResourceName => Resources.Эфир;
     public override int Resource { get; set; } = 100;
-    public override int MaxResource { get; set; } = 100;
     public override List<Spell> LearnedSpells { get; set; } 
         = [new("Бить голыми руками")
             {

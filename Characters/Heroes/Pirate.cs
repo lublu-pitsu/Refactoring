@@ -29,7 +29,6 @@ public class Pirate(string name)
     protected override string NoResourceMessage => "Недостаточно азарта!";
     protected internal override bool LosesResourceOutOfCombat => true;
     public override int Resource { get; set; } = 0;
-    public override int MaxResource { get; set; } = 100;
     public override List<Spell> LearnedSpells { get; set; } 
         = [new("Бить голыми руками")
             {

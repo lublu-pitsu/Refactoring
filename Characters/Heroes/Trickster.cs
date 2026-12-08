@@ -26,7 +26,6 @@ public class Trickster(string name)
     protected internal override bool LosesResourceOutOfCombat => true;
     protected override StatGrowth StatGrowth => new (1, 4, 2, 1, 2, 1,2);
     public override int Resource { get; set; } = 0;
-    public override int MaxResource { get; set; } = 100;
     public override List<Spell> LearnedSpells { get; set; } 
         = [new("Бить голыми руками")
             {

@@ -26,7 +26,6 @@ public class Mage(string name)
    
     public override Resources ResourceName => Resources.Мана;
     public override int Resource { get; set; } = 100;
-    public override int MaxResource { get; set; } = 100;
     protected override StatGrowth StatGrowth => new (1, 1, 1, 4, 2, 1,3);
     protected internal override string ClassName =>  "Маг";
     protected override string NoResourceMessage => "Недостаточно маны!";
