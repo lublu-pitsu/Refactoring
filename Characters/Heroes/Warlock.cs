@@ -95,8 +95,8 @@ public class Warlock(string name)
     public override List<Spell> SpellsToLearn  { get; set; }
         = [new("Проклятие бездны")
                 {
-                    NeedLevel = 2,
-                    NeedGold = 40,
+                    NeedLevel = Spell.SecondTierLevel,
+                    NeedGold = Spell.SecondTierPrice,
                     NeedResource = 50,
                     GetDamage = warlock => warlock.Intellect * 4,
                     Messages = new()

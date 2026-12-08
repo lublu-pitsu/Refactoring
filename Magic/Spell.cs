@@ -17,4 +17,6 @@ public class Spell(string spellName)
     public BattleMessages Messages { get; set; } 
     
     public SpellSound Sound { get; set; } 
+    public const int SecondTierLevel = 2;
+    public const int SecondTierPrice = 40;
 }

@@ -97,8 +97,8 @@ public class Shaman(string name)
     public override List<Spell> SpellsToLearn  { get; set; }
         = [new("Гнев небес")
                 {
-                    NeedLevel = 2,
-                    NeedGold = 40,
+                    NeedLevel = Spell.SecondTierLevel,
+                    NeedGold = Spell.SecondTierPrice,
                     NeedResource = 50,
                     GetDamage = shaman => (int)Math.Round((shaman.Spirit + shaman.Intellect) * 2.5),
                     Messages = new()
