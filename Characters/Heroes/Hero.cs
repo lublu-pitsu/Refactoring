@@ -51,6 +51,7 @@ public abstract class Hero : Character, IResourсeCharacter
 
     protected internal abstract string ClassName { get; }
     protected abstract string NoResourceMessage { get; }
+    protected internal virtual bool LosesResourceOutOfCombat => false;
     private int Damage { get; set; }
     public abstract Resources ResourceName { get; }
     public abstract int Resource { get; set; }
@@ -186,7 +187,7 @@ public abstract class Hero : Character, IResourсeCharacter
         var healthForRestoration = (int)Math.Round(MaxHealth*0.02);
         Health += healthForRestoration;
         if(Health > MaxHealth) Health = MaxHealth;
-        if (ClassName == "Пират" || ClassName == "Воин" || ClassName == "Циркач")
+        if (LosesResourceOutOfCombat)
         {
             Resource -= resourceForRestoration;
             if(Resource < 0) Resource = 0;

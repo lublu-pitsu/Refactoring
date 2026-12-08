@@ -25,6 +25,7 @@ public class Warrior(string name)
     protected internal override string ClassName =>  "Воин";
     public override Resources ResourceName => Resources.Ярость;
     protected override string NoResourceMessage => "Недостаточно ярости!";
+    protected internal override bool LosesResourceOutOfCombat => true;
     public override int Resource { get; set; } = 0;
     public override int MaxResource { get; set; } = 100;
     public override List<Spell> LearnedSpells { get; set; } 
