@@ -145,7 +145,7 @@ public static class GameLoop
         Console.WriteLine("Старьёвщик: Показывай. За хорошие вещи дам приличную цену. За откровенный хлам... ну, тоже что-нибудь дам.\n");
         while (true)
         {
-            var items = _hero.Inventory.Where(x => x.Type is ItemTypes.Junk or ItemTypes.Rare or ItemTypes.Valuable && x.Price > 0).ToArray();
+            var items = _hero.Inventory.Where(x => x.CanBeSold).ToArray();
             if (!items.Any())
                     {
                         Console.WriteLine("Вы гордо показываете пустой рюкзак.");

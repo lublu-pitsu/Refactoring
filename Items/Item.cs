@@ -22,4 +22,6 @@ public class Item(string name, string description, ItemTypes type, int price = 0
     {
         Console.WriteLine($"{Name} | {Description} | Цена: {Price} золотых");
     }
+
+    public bool CanBeSold => Type is ItemTypes.Junk or ItemTypes.Rare or ItemTypes.Valuable && Price > 0;
 }
