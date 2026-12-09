@@ -11,12 +11,11 @@ namespace RPG_Game.Game;
 /// </summary>
 public class Battle
 {
-    public event Action<Monster>? OnMonsterDefeated;
     private static Hero? _hero;
     private static Monster? _monster;
     private static bool _isBattleRunning;
     private static bool _isRoundRunning;
-    public void Start(Hero hero, Monster monster)
+    public bool Start(Hero hero, Monster monster)
     {
         _hero = hero;
         _monster = monster;
@@ -32,18 +31,18 @@ public class Battle
             if (!_monster.IsAlive)
             {
                 Console.WriteLine($"{_monster.Name} повержен!\t {_hero.Name} победил!");
-                OnMonsterDefeated?.Invoke(_monster);
-                break;
+                return true;
             }
-            if (!_isBattleRunning) break;
+            if (!_isBattleRunning) return false;
             Console.WriteLine(); 
             _monster.Attack(_hero);
             if (!hero.IsAlive)
             {
                 Console.WriteLine($"{_hero.Name} повержен!\t {_monster.Name} победил!");
-                break;
+                return false;
             }
         }
+        return false;
     }
     
     /// <summary>

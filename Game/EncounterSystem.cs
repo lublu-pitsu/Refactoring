@@ -144,16 +144,12 @@ public static class EncounterSystem
     {
         var monster = GetRandomMonster(_hero.Level.Level);
         Console.WriteLine($"Вам повстречался на пути {monster.Name}, {monster.Level} уровень");
-        var battle = new Battle();
-        battle.OnMonsterDefeated += monster =>
-        {
-            Console.WriteLine();
-            _hero.Level.AddExperience(monster.ExpReward);
-            Console.WriteLine();
-            _hero.AddMoney(monster.GoldReward);
-            _hero.TakeLoot(monster);
-        };
-        battle.Start(_hero, monster);
+        if (!new Battle().Start(_hero, monster)) return;
+        Console.WriteLine();
+        _hero.Level.AddExperience(monster.ExpReward);
+        Console.WriteLine();
+        _hero.AddMoney(monster.GoldReward);
+        _hero.TakeLoot(monster);
     }
 
     /// <summary>
