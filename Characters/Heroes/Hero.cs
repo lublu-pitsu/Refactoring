@@ -28,6 +28,7 @@ public abstract class Hero : Character, IResourсeCharacter
 
     public LevelProgress Level { get; } = new();
     public int CurrentLevel => Level.Level;
+    public void GainExperience(int experience) => Level.AddExperience(experience);
 
     protected Hero(
         string name,

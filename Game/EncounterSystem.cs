@@ -148,7 +148,7 @@ public static class EncounterSystem
         battle.OnMonsterDefeated += monster =>
         {
             Console.WriteLine();
-            _hero.Level.AddExperience(monster.ExpReward);
+            _hero.GainExperience(monster.ExpReward);
             Console.WriteLine();
             _hero.AddMoney(monster.GoldReward);
             _hero.TakeLoot(monster);
