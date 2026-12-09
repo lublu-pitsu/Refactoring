@@ -78,7 +78,7 @@ public abstract class Hero : Character, IResourсeCharacter
     /// Выполняет атаку выбранного противника.
     /// Рассчитывает нанесённый урон и выводит соответствующее сообщение.
     /// </summary>
-    protected internal void Attack(Monster target, Spell? spell, bool ignoreArmor = false)
+    protected internal void Attack(Monster target, Spell? spell)
     {
         if(Resource >= spell.NeedResource)
         {
@@ -90,7 +90,7 @@ public abstract class Hero : Character, IResourсeCharacter
                 spell.Messages.ShowDamageMessage();
                 Console.WriteLine($"{Name} наносит {Damage - target.Armor} урона {target.Name}!");
                 spell.Sound.PlayHitSound();
-                target.TakeDamage(Damage, ignoreArmor);
+                target.TakeDamage(Damage);
                 if (this is IResourсeCharacter user) user.RestoreResource(spell.GiveResource);
             }
             else spell.Messages.ShowMissMessage();
