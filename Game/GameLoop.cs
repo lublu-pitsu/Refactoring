@@ -112,7 +112,7 @@ public static class GameLoop
         Console.WriteLine("📚 Ты входишь в дом наставника.\n");
         Console.WriteLine("Наставник: Добро пожаловать.");
         Console.WriteLine("📚 Наставник внимательно смотрит на тебя.");
-        var spells = _hero.SpellsToLearn.Where(x => x.NeedLevel <= _hero.Level.Level).ToList();
+        var spells = _hero.SpellsToLearn.Where(x => x.NeedLevel <= _hero.CurrentLevel).ToList();
         if (!spells.Any())
         {
             Console.WriteLine("Наставник: Я пока не могу научить тебя ничему новому.\n");

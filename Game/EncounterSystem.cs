@@ -142,7 +142,7 @@ public static class EncounterSystem
     /// </summary>
     private static void MonsterEncounter()
     {
-        var monster = GetRandomMonster(_hero.Level.Level);
+        var monster = GetRandomMonster(_hero.CurrentLevel);
         Console.WriteLine($"Вам повстречался на пути {monster.Name}, {monster.Level} уровень");
         var battle = new Battle();
         battle.OnMonsterDefeated += monster =>

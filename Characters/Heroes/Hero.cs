@@ -27,6 +27,7 @@ public abstract class Hero : Character, IResourсeCharacter
     protected internal int Money { get; set; }
 
     public LevelProgress Level { get; } = new();
+    public int CurrentLevel => Level.Level;
 
     protected Hero(
         string name,
@@ -105,7 +106,7 @@ public abstract class Hero : Character, IResourсeCharacter
     public override void DisplayCharacterStats()
     {
         Console.Clear();
-        Console.WriteLine($"Персонаж: {Name}, {ClassName}, {Level.Level} уровень");
+        Console.WriteLine($"Персонаж: {Name}, {ClassName}, {CurrentLevel} уровень");
         Console.WriteLine($"Здоровье: {Health}/{MaxHealth}");
         Console.WriteLine($"{ResourceName}: {Resource}/{MaxResource}");
         Console.WriteLine($"Очки опыта: {Level.Experience}, Золотых монет: {Money}");
@@ -138,7 +139,7 @@ public abstract class Hero : Character, IResourсeCharacter
     /// </summary>
     private void OnLevelUp()
     {
-        var level = Level.Level;
+        var level = CurrentLevel;
         Strength += level * StatGrowth.StrengthMultiplier;
         Agility += level * StatGrowth.AgilityMultiplier;
         Stamina += level * StatGrowth.StaminaMultiplier;
