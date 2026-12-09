@@ -86,16 +86,16 @@ public abstract class Hero : Character, IResourсeCharacter
         {
             Resource -= spell.NeedResource;
             Damage = spell.GetDamage(this);
-            spell.Sound.PlayCastSound();
+            spell.PlayCastSound();
             if (Damage > target.Armor)
             {
-                spell.Messages.ShowDamageMessage();
+                spell.ShowDamageMessage();
                 Console.WriteLine($"{Name} наносит {Damage - target.Armor} урона {target.Name}!");
-                spell.Sound.PlayHitSound();
+                spell.PlayHitSound();
                 target.TakeDamage(Damage, ignoreArmor);
                 if (this is IResourсeCharacter user) user.RestoreResource(spell.GiveResource);
             }
-            else spell.Messages.ShowMissMessage();
+            else spell.ShowMissMessage();
         }
         else Console.WriteLine(NoResourceMessage);
     }

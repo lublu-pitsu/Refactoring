@@ -17,4 +17,10 @@ public class Spell(string spellName)
     public BattleMessages Messages { get; set; } 
     
     public SpellSound Sound { get; set; } 
+
+    public void PlayCastSound() => Sound.PlayCastSound();
+    public void PlayHitSound() => Sound.PlayHitSound();
+
+    public void ShowDamageMessage() => Messages.ShowDamageMessage();
+    public void ShowMissMessage() => Messages.ShowMissMessage();
 }
