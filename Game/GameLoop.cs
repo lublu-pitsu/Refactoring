@@ -4,6 +4,7 @@ using RPG_Game.Characters.Heroes;
 using RPG_Game.Enums;
 using RPG_Game.Input;
 using RPG_Game.World;
+using RPG_Game.Interfaces;
 
 namespace RPG_Game.Game;
 
@@ -188,7 +189,7 @@ public static class GameLoop
                 break;
             case 3:
                 _hero.DisplayHeader();
-                _hero.HaveRest();
+                Rest();
                 break;
             case 4:
                 _isCityActive = true;
@@ -207,6 +208,23 @@ public static class GameLoop
                 _isRunning = false;
                 break;
         }
+    }
+
+    /// <summary>
+    /// Запускает отдых героя и восстанавливает его ресурсы.
+    /// </summary>
+    private static void Rest()
+    {
+        Console.WriteLine($"{_hero.Name} присаживается у костра и довольно вздыхает");
+        Console.WriteLine("Отдых будет длиться 10 секунд!");
+        Thread.Sleep(10000);
+        _hero.RestoreFullHealth();
+        if (_hero.ClassName != "Пират" && _hero.ClassName != "Циркач"  && _hero.ClassName != "Воин" && _hero is IResourсeCharacter user)
+        {
+            user.RestoreFullResource();
+            Console.WriteLine($"Здоровье и {_hero.ResourceName} {_hero.Name} полностью восстановлены!");
+        }
+        else Console.WriteLine($"Здоровье {_hero.Name} полностью восстановлено!");
     }
 
     private static void GameOver()
