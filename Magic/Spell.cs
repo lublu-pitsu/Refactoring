@@ -17,4 +17,7 @@ public class Spell(string spellName)
     public BattleMessages Messages { get; set; } 
     
     public SpellSound Sound { get; set; } 
+
+    public bool CanBeLearnedAt(int level) => NeedLevel <= level;
+    public bool IsAffordableWith(int money) => money >= NeedGold;
 }

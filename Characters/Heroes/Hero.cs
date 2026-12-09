@@ -121,7 +121,7 @@ public abstract class Hero : Character, IResourсeCharacter
     /// <param name="spell">Заклинание, которое герой изучает.</param>
     public void LearnSpell(Spell spell)
     {
-        if (Money >= spell.NeedGold)
+        if (spell.IsAffordableWith(Money))
         {
             LearnedSpells.Add(spell);
             SpellsToLearn.Remove(spell);
