@@ -4,7 +4,5 @@ public enum ItemTypes
 {
     Junk,
     Valuable,
-    Rare,
-    Potion,
-    Food
+    Rare
 }
