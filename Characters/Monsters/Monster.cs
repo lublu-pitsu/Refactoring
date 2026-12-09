@@ -25,15 +25,6 @@ public abstract class Monster(string name, int health, int armor, int damage, in
 
     public virtual List<Item> Loot { get; } = new();
 
-    public override void DisplayCharacterStats()
-    {
-        
-        Console.Write($"Монстр: {name}, {Level} уровень - ");
-        base.DisplayCharacterStats();
-        Console.WriteLine($"Броня: {Armor}");
-        Console.WriteLine();
-    }
-
     public virtual void Attack(Hero target, int? damage = null)
     {
         int realDamage = damage ?? Damage;
