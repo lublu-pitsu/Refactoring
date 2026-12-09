@@ -132,7 +132,7 @@ public static class EncounterSystem
     {
         int monsterLevel = Math.Max(1, heroLevel + new Random().Next(-2, 3));
         var monsters = MonsterCatalog.Monsters
-            .Where(x => x.MinLevel <= heroLevel && x.MaxLevel >= heroLevel).ToList();
+            .Where(x => x.IsAvailableFor(heroLevel)).ToList();
         return monsters[new Random().Next(monsters.Count)].Create(monsterLevel);
     }
 
