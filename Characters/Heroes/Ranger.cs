@@ -16,11 +16,7 @@ public class Ranger(string name)
     : Hero(name,
         health: 55,
         armor: 16,
-        strength: 18,
-        agility: 30,
-        stamina: 18,
-        intellect: 12,
-        spirit: 12)
+        stats: new HeroStats(Strength: 18, Agility: 30, Stamina: 18, Intellect: 12, Spirit: 12))
 {
     protected internal override string ClassName =>  "Следопыт";
     protected override StatGrowth StatGrowth => new(2, 3, 2, 1, 1, 1,1);

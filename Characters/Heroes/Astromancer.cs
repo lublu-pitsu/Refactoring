@@ -17,11 +17,7 @@ public class Astromancer(string name)
     : Hero(name, 
         health:50, 
         armor:11, 
-        strength:7, 
-        agility:18, 
-        stamina:15, 
-        intellect:34, 
-        spirit:23)
+        stats: new HeroStats(Strength: 7, Agility: 18, Stamina: 15, Intellect: 34, Spirit: 23))
 {
     protected override StatGrowth StatGrowth => new(1, 1, 1, 4, 2, 1, 3);
     protected internal override string ClassName => "Астромант";

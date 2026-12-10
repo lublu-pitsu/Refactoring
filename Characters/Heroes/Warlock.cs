@@ -17,11 +17,7 @@ public class Warlock(string name)
     : Hero(name, 
         health:52, 
         armor:13, 
-        strength:9, 
-        agility:15, 
-        stamina:17, 
-        intellect:33, 
-        spirit:17)
+        stats: new HeroStats(Strength: 9, Agility: 15, Stamina: 17, Intellect: 33, Spirit: 17))
 {
     protected override StatGrowth StatGrowth => new(1, 1, 1, 4, 2, 1,3);
     protected internal override string ClassName =>  "Колдун";

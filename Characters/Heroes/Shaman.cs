@@ -17,11 +17,7 @@ public class Shaman(string name)
     : Hero(name, 
             health:62,
             armor:18, 
-            strength:13, 
-            agility:18, 
-            stamina:21, 
-            intellect:22, 
-            spirit:29), 
+            stats: new HeroStats(Strength: 13, Agility: 18, Stamina: 21, Intellect: 22, Spirit: 29)), 
         IHealer
 {
     protected override StatGrowth StatGrowth => new(1, 1, 2, 2, 3, 1,2);

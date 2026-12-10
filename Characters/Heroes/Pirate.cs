@@ -17,11 +17,7 @@ public class Pirate(string name)
     : Hero(name,
         health: 60,
         armor: 20,
-        strength: 23,
-        agility: 27,
-        stamina: 20,
-        intellect: 8,
-        spirit: 10)
+        stats: new HeroStats(Strength: 23, Agility: 27, Stamina: 20, Intellect: 8, Spirit: 10))
 {
     protected internal override string ClassName =>  "Пират";
     protected override StatGrowth StatGrowth => new(2, 3, 2, 1, 1, 1,0);

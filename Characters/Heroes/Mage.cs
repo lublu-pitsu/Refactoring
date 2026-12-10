@@ -17,11 +17,7 @@ public class Mage(string name)
     : Hero(name, 
         health:50, 
         armor:12,
-        strength:8, 
-        agility:16, 
-        stamina:16, 
-        intellect:32, 
-        spirit:22)
+        stats: new HeroStats(Strength: 8, Agility: 16, Stamina: 16, Intellect: 32, Spirit: 22))
 {
    
     public override Resources ResourceName => Resources.Мана;

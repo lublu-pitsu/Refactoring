@@ -16,11 +16,13 @@ namespace RPG_Game.Characters.Heroes;
 /// </summary>
 public abstract class Hero : Character, IResourсeCharacter
 {
-    protected internal int Strength { get; protected set; }
-    protected internal int Agility { get; set; }
-    protected internal int Stamina { get; set; }
-    protected internal int Intellect { get; protected set; }
-    protected internal int Spirit { get; set; }
+    protected internal HeroStats Stats { get; protected set; }
+
+    protected internal int Strength => Stats.Strength;
+    protected internal int Agility => Stats.Agility;
+    protected internal int Stamina => Stats.Stamina;
+    protected internal int Intellect => Stats.Intellect;
+    protected internal int Spirit => Stats.Spirit;
 
     protected virtual StatGrowth StatGrowth { get; }
 
@@ -32,18 +34,10 @@ public abstract class Hero : Character, IResourсeCharacter
         string name,
         int health,
         int armor,
-        int strength,
-        int agility,
-        int stamina,
-        int intellect,
-        int spirit)
+        HeroStats stats)
         : base(name, health, armor)
     {
-        Strength = strength;
-        Agility = agility;
-        Stamina = stamina;
-        Intellect = intellect;
-        Spirit = spirit;
+        Stats = stats;
         Level.LevelUp += OnLevelUp;
     }
     
@@ -139,11 +133,7 @@ public abstract class Hero : Character, IResourсeCharacter
     private void OnLevelUp()
     {
         var level = Level.Level;
-        Strength += level * StatGrowth.StrengthMultiplier;
-        Agility += level * StatGrowth.AgilityMultiplier;
-        Stamina += level * StatGrowth.StaminaMultiplier;
-        Intellect += level * StatGrowth.IntellectMultiplier;
-        Spirit += level * StatGrowth.SpiritMultiplier;
+        Stats = Stats.LevelUp(level, StatGrowth);
         Armor += level * StatGrowth.ArmorMultiplier;
         IncreaseMaxHealth(level*StatGrowth.StaminaMultiplier);
         RestoreFullHealth();

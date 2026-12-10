@@ -17,11 +17,7 @@ public class Minstrel(string name)
     : Hero(name, 
             health:58, 
             armor:15, 
-            strength:12, 
-            agility:22, 
-            stamina:18, 
-            intellect:20, 
-            spirit:27), 
+            stats: new HeroStats(Strength: 12, Agility: 22, Stamina: 18, Intellect: 20, Spirit: 27)), 
         IHealer
 {
     protected internal override string ClassName =>  "Менестрель";

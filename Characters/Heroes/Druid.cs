@@ -17,11 +17,7 @@ public class Druid(string name)
     : Hero(name, 
             health:60, 
             armor:15, 
-            strength:10, 
-            agility:17, 
-            stamina:20, 
-            intellect:25, 
-            spirit:30), 
+            stats: new HeroStats(Strength: 10, Agility: 17, Stamina: 20, Intellect: 25, Spirit: 30)), 
         IHealer
 {
     protected internal override string ClassName => "Друид";

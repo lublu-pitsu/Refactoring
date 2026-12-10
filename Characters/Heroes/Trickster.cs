@@ -14,11 +14,7 @@ public class Trickster(string name)
     : Hero(name, 
         health:58, 
         armor:14,
-        strength:14, 
-        agility:32, 
-        stamina:18, 
-        intellect:16, 
-        spirit:22)
+        stats: new HeroStats(Strength: 14, Agility: 32, Stamina: 18, Intellect: 16, Spirit: 22))
 {
     protected internal override string ClassName =>  "Циркач";
     public override Resources ResourceName => Resources.Адреналин;
