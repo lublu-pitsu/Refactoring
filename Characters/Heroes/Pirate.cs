@@ -66,7 +66,7 @@ public class Pirate(string name)
                             "⚔️ Пират наносит коварный удар, но промахивается!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Pirate/Dirty_Strike_Impact.mp3", "Sounds/Spells/Pirate/Dirty_Strike_Cast.mp3")
+                    Sound = SpellSound.FromName("Pirate/Dirty_Strike")
                 },
                 new ("Бутылочный разгром")
                 {
@@ -87,7 +87,7 @@ public class Pirate(string name)
                             "🏴‍☠️ Пират пытается огреть врага бутылкой, но тот успевает отскочить!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Pirate/Bottle_Bash_Impact.mp3", "Sounds/Spells/Pirate/Bottle_Bash_Cast.mp3")
+                    Sound = SpellSound.FromName("Pirate/Bottle_Bash")
                 }];
     public override List<Spell> SpellsToLearn  { get; set; }
         = [new("Капитанский натиск")
@@ -111,6 +111,6 @@ public class Pirate(string name)
                             "💨 Пират идёт ва-банк, но противник выходит из-под удара!" 
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Pirate/Captains_Rush_Impact.mp3", "Sounds/Spells/Pirate/Captains_Rush_Cast.mp3")
+                    Sound = SpellSound.FromName("Pirate/Captains_Rush")
                 }];
 }

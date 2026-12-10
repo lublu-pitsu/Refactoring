@@ -66,7 +66,7 @@ public class Druid(string name)
                             "🌱 Колючие ветви вырываются из земли, но проходят мимо цели!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Druid/Thorn_Whip_Impact.mp3", "Sounds/Spells/Druid/Thorn_Whip_Cast.mp3")
+                    Sound = SpellSound.FromName("Druid/Thorn_Whip")
             },
             new ("Гнев природы")
                 {
@@ -87,7 +87,7 @@ public class Druid(string name)
                             "🍃 Буря поднимается вокруг цели, но не причиняет ей вреда!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Druid/Wrath_Of_Nature_Impact.mp3", "Sounds/Spells/Druid/Wrath_Of_Nature_Cast.mp3")
+                    Sound = SpellSound.FromName("Druid/Wrath_Of_Nature")
                 }];
     
     public override List<Spell> SpellsToLearn  { get; set; }
@@ -112,7 +112,7 @@ public class Druid(string name)
                             "🍂 Ветви обрушиваются рядом с целью, не задев её!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Druid/Awakening_Of_The_Ancient_Forest_Impact.mp3", "Sounds/Spells/Druid/Awakening_Of_The_Ancient_Forest_Cast.mp3")
+                    Sound = SpellSound.FromName("Druid/Awakening_Of_The_Ancient_Forest")
                 }];
     
     public int HealPower => (Intellect + Spirit)/2;

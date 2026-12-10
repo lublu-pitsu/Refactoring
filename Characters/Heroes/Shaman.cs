@@ -66,7 +66,7 @@ public class Shaman(string name)
                             "🔥 Шаман призывает пламя, но враг успевает уклониться!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Shaman/Spirit_Flame_Impact.mp3", "Sounds/Spells/Shaman/Spirit_Flame_Cast.mp3")
+                    Sound = SpellSound.FromName("Shaman/Spirit_Flame")
                 }
             , new ("Гнев духов")
                 {
@@ -87,7 +87,7 @@ public class Shaman(string name)
                             "⚡ Призванные духи не успевают настичь противника!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Shaman/Wrath_Of_Spirits_Impact.mp3", "Sounds/Spells/Shaman/Wrath_Of_Spirits_Cast.mp3")
+                    Sound = SpellSound.FromName("Shaman/Wrath_Of_Spirits")
                 }];
     
     public override List<Spell> SpellsToLearn  { get; set; }
@@ -112,7 +112,7 @@ public class Shaman(string name)
                             "🌩️ Шаман призывает небесную силу, но молния не достигает цели!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Shaman/Wrath_Of_Heaven_Impact.mp3", "Sounds/Spells/Shaman/Wrath_Of_Heaven_Cast.mp3")
+                    Sound = SpellSound.FromName("Shaman/Wrath_Of_Heaven")
                 }];
     
     public int HealPower => (Intellect + Spirit)/2;

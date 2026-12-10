@@ -64,7 +64,7 @@ public class Ranger(string name)
                             "💨 Стрела рассекает воздух рядом с врагом!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Ranger/Precise_Shot_Impact.mp3", "Sounds/Spells/Ranger/Precise_Shot_Cast.mp3")
+                    Sound = SpellSound.FromName("Ranger/Precise_Shot")
                 }
             , new ("Охотничий выпад")
                 {
@@ -85,7 +85,7 @@ public class Ranger(string name)
                             "⚔️ Следопыт пытается нанести выпад, но промахивается!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Ranger/Hunters_Lunge_Impact.mp3", "Sounds/Spells/Ranger/Hunters_Lunge_Cast.mp3")
+                    Sound = SpellSound.FromName("Ranger/Hunters_Lunge")
                 }];
     public override List<Spell> SpellsToLearn  { get; set; }
         = [new("Залп стрел")
@@ -109,6 +109,6 @@ public class Ranger(string name)
                             "🏹 Весь залп рассекает воздух, не задев противника!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Ranger/Volley_Of_Arrows_Impact.mp3", "Sounds/Spells/Ranger/Volley_Of_Arrows_Cast.mp3")
+                    Sound = SpellSound.FromName("Ranger/Volley_Of_Arrows")
                 }];
 }

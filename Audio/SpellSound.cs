@@ -28,4 +28,6 @@ public class SpellSound(string hitSound,  string castSound)
             Thread.Sleep(100);
         }
     }
+
+    public static SpellSound FromName(string name) => new($"Sounds/Spells/{name}_Impact.mp3", $"Sounds/Spells/{name}_Cast.mp3");
 }

@@ -65,7 +65,7 @@ public class Warlock(string name)
                             "🌑 Тёмная магия проходит мимо противника!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Warlock/Corruption_Impact.mp3", "Sounds/Spells/Warlock/Corruption_Cast.mp3")
+                    Sound = SpellSound.FromName("Warlock/Corruption")
                 }
             , new ("Теневой удар")
                 {
@@ -86,7 +86,7 @@ public class Warlock(string name)
                             "☠️ Колдун выпускает теневую силу, но враг успевает уклониться!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Warlock/Shadow_Strike_Impact.mp3", "Sounds/Spells/Warlock/Shadow_Strike_Cast.mp3")
+                    Sound = SpellSound.FromName("Warlock/Shadow_Strike")
                 }];
     public override List<Spell> SpellsToLearn  { get; set; }
         = [new("Проклятие бездны")
@@ -110,6 +110,6 @@ public class Warlock(string name)
                             "☠️ Колдун призывает Бездну, но враг успевает вырваться из зоны поражения!"
                         }
                     },
-                    Sound = new SpellSound("Sounds/Spells/Warlock/Curse_Of_The_Abyss_Impact.mp3", "Sounds/Spells/Warlock/Curse_Of_The_Abyss_Cast.mp3")
+                    Sound = SpellSound.FromName("Warlock/Curse_Of_The_Abyss")
                 }];
 }
