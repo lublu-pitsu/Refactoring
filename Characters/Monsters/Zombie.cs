@@ -11,12 +11,13 @@ namespace RPG_Game.Characters.Monsters;
 /// Может восстанавливать здоровье во время боя.
 /// </summary>
 public class Zombie(int monsterLevel)
-    : Monster(name:"Зомби", 
-        health: ScaleStat(120, monsterLevel, 25),
-        armor: ScaleStat(15, monsterLevel, 2),
-        damage: ScaleStat(25, monsterLevel, 3),
-        expReward: ScaleStat(35, monsterLevel, 2),
-        goldReward: ScaleStat(10, monsterLevel),
+    : Monster(name: "Зомби",
+        stats: new MonsterStats(
+            Health: ScaleStat(120, monsterLevel, 25),
+            Armor: ScaleStat(15, monsterLevel, 2),
+            Damage: ScaleStat(25, monsterLevel, 3),
+            ExpReward: ScaleStat(35, monsterLevel, 2),
+            GoldReward: ScaleStat(10, monsterLevel)),
         level: monsterLevel)
 {
     private const int RegenerationAmount = 10;

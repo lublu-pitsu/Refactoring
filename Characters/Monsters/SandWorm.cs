@@ -11,11 +11,12 @@ namespace RPG_Game.Characters.Monsters;
 /// </summary>
 public class SandWorm(int monsterLevel)
     : Monster(name: "Песчаный червь",
-        health: ScaleStat(150, monsterLevel, 2),
-        armor: ScaleStat(12, monsterLevel, 2),
-        damage: ScaleStat(25, monsterLevel, 2),
-        expReward: ScaleStat(45, monsterLevel, 2),
-        goldReward: ScaleStat(25, monsterLevel, 2),
+        stats: new MonsterStats(
+            Health: ScaleStat(150, monsterLevel, 2),
+            Armor: ScaleStat(12, monsterLevel, 2),
+            Damage: ScaleStat(25, monsterLevel, 2),
+            ExpReward: ScaleStat(45, monsterLevel, 2),
+            GoldReward: ScaleStat(25, monsterLevel, 2)),
         level: monsterLevel)
 {
     protected override BattleMessages Messages => new()

@@ -10,11 +10,12 @@ namespace RPG_Game.Characters.Monsters;
 /// </summary>
 public class Wolfhound(int monsterLevel)
     : Monster(name: "Волкодав",
-        health: ScaleStat(110, monsterLevel, 2),
-        armor: ScaleStat(18, monsterLevel, 2),
-        damage: ScaleStat(20, monsterLevel, 2),
-        expReward: ScaleStat(30, monsterLevel, 2),
-        goldReward: ScaleStat(18, monsterLevel, 2),
+        stats: new MonsterStats(
+            Health: ScaleStat(110, monsterLevel, 2),
+            Armor: ScaleStat(18, monsterLevel, 2),
+            Damage: ScaleStat(20, monsterLevel, 2),
+            ExpReward: ScaleStat(30, monsterLevel, 2),
+            GoldReward: ScaleStat(18, monsterLevel, 2)),
         level: monsterLevel)
 {
     protected override BattleMessages Messages => new()

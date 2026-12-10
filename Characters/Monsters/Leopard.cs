@@ -9,12 +9,13 @@ namespace RPG_Game.Characters.Monsters;
 /// Отличается высокой ловкостью и быстрыми атаками.
 /// </summary>
 public class Leopard(int monsterLevel)
-    : Monster(name:"Леопард", 
-        health: ScaleStat(80, monsterLevel, 2),
-        armor: ScaleStat(14, monsterLevel, 2),
-        damage: ScaleStat(22, monsterLevel, 2),
-        expReward: ScaleStat(25, monsterLevel, 2),
-        goldReward: ScaleStat(15, monsterLevel, 2),
+    : Monster(name: "Леопард",
+        stats: new MonsterStats(
+            Health: ScaleStat(80, monsterLevel, 2),
+            Armor: ScaleStat(14, monsterLevel, 2),
+            Damage: ScaleStat(22, monsterLevel, 2),
+            ExpReward: ScaleStat(25, monsterLevel, 2),
+            GoldReward: ScaleStat(15, monsterLevel, 2)),
         level: monsterLevel)
 {
     protected override BattleMessages Messages => new()

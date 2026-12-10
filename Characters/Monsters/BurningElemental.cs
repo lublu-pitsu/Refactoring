@@ -12,12 +12,13 @@ namespace RPG_Game.Characters.Monsters;
 /// Имеет шанс нанести дополнительный урон огнём во время атаки.
 /// </summary>
 public class BurningElemental(int monsterLevel) 
-    : Monster(name:"Горящий элементаль", 
-        health: ScaleStat(100, monsterLevel, 20),
-        armor: ScaleStat(10, monsterLevel, 2),
-        damage: ScaleStat(30, monsterLevel, 15),
-        expReward: ScaleStat(60, monsterLevel, 2),
-        goldReward: ScaleStat(15, monsterLevel),
+    : Monster(name: "Горящий элементаль",
+        stats: new MonsterStats(
+            Health: ScaleStat(100, monsterLevel, 20),
+            Armor: ScaleStat(10, monsterLevel, 2),
+            Damage: ScaleStat(30, monsterLevel, 15),
+            ExpReward: ScaleStat(60, monsterLevel, 2),
+            GoldReward: ScaleStat(15, monsterLevel)),
         level: monsterLevel)
 {
     private const int FireChance = 30;

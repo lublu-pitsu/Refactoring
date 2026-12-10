@@ -11,12 +11,13 @@ namespace RPG_Game.Characters.Monsters;
 /// </summary>
 public class Rat(int monsterLevel)
         : Monster(name: "Крыса",
-                health: ScaleStat(40, monsterLevel, 10),
-                armor: ScaleStat(5, monsterLevel),
-                damage: ScaleStat(8, monsterLevel, 2),
-                expReward: ScaleStat(10, monsterLevel, 2),
-                goldReward: ScaleStat(2, monsterLevel),
-                level: monsterLevel)
+        stats: new MonsterStats(
+            Health: ScaleStat(40, monsterLevel, 10),
+            Armor: ScaleStat(5, monsterLevel),
+            Damage: ScaleStat(8, monsterLevel, 2),
+            ExpReward: ScaleStat(10, monsterLevel, 2),
+            GoldReward: ScaleStat(2, monsterLevel)),
+        level: monsterLevel)
 {
         protected override BattleMessages Messages => new()
         {

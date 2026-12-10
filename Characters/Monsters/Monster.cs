@@ -11,15 +11,13 @@ namespace RPG_Game.Characters.Monsters;
 /// Представляет монстра в игре.
 /// Наследует общие свойства и поведение от класса Character.
 /// </summary>
-public abstract class Monster(string name, int health, int armor, int damage, int expReward, int goldReward, int level) 
-    : Character(name, 
-        health, 
-        armor)
+public abstract class Monster(string name, MonsterStats stats, int level)
+    : Character(name, stats.Health, stats.Armor)
 {
-    public int Damage { get; } = damage;
+    public int Damage { get; } = stats.Damage;
     public int Level { get; private set; } = level; 
-    public int ExpReward { get; } = expReward;
-    public int GoldReward { get; } = goldReward;
+    public int ExpReward { get; } = stats.ExpReward;
+    public int GoldReward { get; } = stats.GoldReward;
     
     protected abstract BattleMessages Messages { get; }
 

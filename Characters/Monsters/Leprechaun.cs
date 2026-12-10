@@ -13,12 +13,13 @@ namespace RPG_Game.Characters.Monsters;
 /// и приносит большое количество золота после победы.
 /// </summary>
 public class Leprechaun(int monsterLevel)
-    : Monster(name:"Лепрекон", 
-        health: ScaleStat(80, monsterLevel, 25),
-        armor: ScaleStat(15, monsterLevel, 2),
-        damage: ScaleStat(25, monsterLevel, 5),
-        expReward: ScaleStat(40, monsterLevel, 2),
-        goldReward: ScaleStat(80, monsterLevel,2),
+    : Monster(name: "Лепрекон",
+        stats: new MonsterStats(
+            Health: ScaleStat(80, monsterLevel, 25),
+            Armor: ScaleStat(15, monsterLevel, 2),
+            Damage: ScaleStat(25, monsterLevel, 5),
+            ExpReward: ScaleStat(40, monsterLevel, 2),
+            GoldReward: ScaleStat(80, monsterLevel,2)),
         level: monsterLevel)
 {
     protected override BattleMessages Messages => new()

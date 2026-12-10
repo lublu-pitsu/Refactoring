@@ -12,12 +12,13 @@ namespace RPG_Game.Characters.Monsters;
 /// При низком уровне здоровья впадает в ярость и наносит увеличенный урон.
 /// </summary>
 public class ForestTroll(int monsterLevel)
-    : Monster(name:"Лесной тролль", 
-        health: ScaleStat(140, monsterLevel, 30),
-        armor: ScaleStat(20, monsterLevel, 5),
-        damage: ScaleStat(28, monsterLevel, 4),
-        expReward: ScaleStat(50, monsterLevel, 2),
-        goldReward: ScaleStat(25, monsterLevel),
+    : Monster(name: "Лесной тролль",
+        stats: new MonsterStats(
+            Health: ScaleStat(140, monsterLevel, 30),
+            Armor: ScaleStat(20, monsterLevel, 5),
+            Damage: ScaleStat(28, monsterLevel, 4),
+            ExpReward: ScaleStat(50, monsterLevel, 2),
+            GoldReward: ScaleStat(25, monsterLevel)),
         level: monsterLevel)
 {
     private const double BerserkHealthPercent = 0.3;

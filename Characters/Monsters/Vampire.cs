@@ -10,11 +10,12 @@ namespace RPG_Game.Characters.Monsters;
 /// </summary>
 public class Vampire(int monsterLevel)
     : Monster(name: "Вампир",
-        health: ScaleStat(120, monsterLevel, 15),
-        armor: ScaleStat(8, monsterLevel, 2),
-        damage: ScaleStat(20, monsterLevel, 10),
-        expReward: ScaleStat(70, monsterLevel, 3),
-        goldReward: ScaleStat(20, monsterLevel),
+        stats: new MonsterStats(
+            Health: ScaleStat(120, monsterLevel, 15),
+            Armor: ScaleStat(8, monsterLevel, 2),
+            Damage: ScaleStat(20, monsterLevel, 10),
+            ExpReward: ScaleStat(70, monsterLevel, 3),
+            GoldReward: ScaleStat(20, monsterLevel)),
         level: monsterLevel)
 {
     protected override BattleMessages Messages => new()

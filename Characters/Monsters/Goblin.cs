@@ -11,11 +11,12 @@ namespace RPG_Game.Characters.Monsters;
 /// </summary>
 public class Goblin(int monsterLevel) 
     : Monster(name: "Гоблин",
-        health: ScaleStat(70, monsterLevel, 15),
-        armor: ScaleStat(10, monsterLevel, 2),
-        damage: ScaleStat(15, monsterLevel, 3),
-        expReward: ScaleStat(20, monsterLevel, 2),
-        goldReward: ScaleStat(8, monsterLevel),
+        stats: new MonsterStats(
+            Health: ScaleStat(70, monsterLevel, 15),
+            Armor: ScaleStat(10, monsterLevel, 2),
+            Damage: ScaleStat(15, monsterLevel, 3),
+            ExpReward: ScaleStat(20, monsterLevel, 2),
+            GoldReward: ScaleStat(8, monsterLevel)),
         level: monsterLevel)
 {
     protected override BattleMessages Messages => new()
