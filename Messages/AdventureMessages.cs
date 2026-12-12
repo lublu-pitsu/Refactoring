@@ -1,14 +1,12 @@
-using System.Collections.Generic;
-
 namespace RPG_Game.Messages;
 
 /// <summary>
 /// Содержит сообщения, связанные с приключениями и случайными событиями во время путешествий.
 /// </summary>
-public abstract class AdventureMessages : Messages
+public static class AdventureMessages
 {
     
-    private static readonly List<string> GoldLossMessages =
+    private static readonly MessageList GoldLossMessages =
     [
         "🪙 Ты спотыкаешься о корень, падаешь, и несколько монет весело укатываются прямо в кроличью нору. Достать их не удалось.",
         "🐦 Ты оставил кошелёк на камне всего на минуту. Вернувшись, обнаруживаешь, что его уже исследует ворона. Кошелёк на месте, золота меньше.",
@@ -28,7 +26,7 @@ public abstract class AdventureMessages : Messages
         "🐦 Сорока садится тебе на плечо и долго смотрит на кошелёк. Ты решаешь, что ничего страшного. Сорока решает иначе."
     ];
     
-    private static readonly List<string> GoldLossAttemptMessages =
+    private static readonly MessageList GoldLossAttemptMessages =
     [
         "🪨 Ты споткнулся о камень и чуть не выронил кошелёк!",
         "💰 Ты поскользнулся, но успел удержать кошель с золотом!",
@@ -48,7 +46,7 @@ public abstract class AdventureMessages : Messages
         "😮 Ещё секунда, и золото оказалось бы на земле! К счастью, ты удержался!"
     ];
 
-    private static readonly List<string> KnockOutMessages = 
+    private static readonly MessageList KnockOutMessages = 
     [
         "💫 Ветки над головой неожиданно ломаются и падают прямо рядом с тобой. Удар оказался сильнее, чем ты ожидал.",
         "🪨 Ты поскользнулся на камне и приложился головой. Мир на мгновение исчезает.",
@@ -68,7 +66,7 @@ public abstract class AdventureMessages : Messages
         "💥 Где-то рядом раздаётся оглушительный взрыв. Ты успеваешь сказать только: «Что за...»"
     ];
     
-    private static readonly List<string> DamageMessages = 
+    private static readonly MessageList DamageMessages = 
     [
         "💥 Ты спотыкаешься и больно падаешь. Здоровье потеряно!",
         "🪨 Камень вылетает из-под ноги и больно ударяет тебя.",
@@ -87,7 +85,7 @@ public abstract class AdventureMessages : Messages
         "🍄 Ты наступаешь на подозрительный гриб. Он оказывается твёрже, чем выглядел."
     ];
     
-    private static readonly List<string> HealMessages = 
+    private static readonly MessageList HealMessages = 
     [
         "🌿 Ты находишь целебные травы и восстанавливаешь силы.",
         "💧 В лесу обнаруживается чистый родник. После нескольких глотков становится гораздо лучше.",
@@ -110,7 +108,7 @@ public abstract class AdventureMessages : Messages
         "❤️ После короткого отдыха ты чувствуешь себя гораздо лучше."
     ];
     
-    private static readonly List<string> FullHealthHealMessages = 
+    private static readonly MessageList FullHealthHealMessages = 
     [
         "💧 Ты нашёл целительный источник! Как жаль, что ты полностью здоров.",
         "🌿 Ты обнаружил редкую целебную траву, но твоё здоровье и так на максимуме!",
@@ -130,7 +128,7 @@ public abstract class AdventureMessages : Messages
         "😌 Судьба приготовила тебе исцеление, но сегодня оно оказалось совершенно бесполезным: ты полностью здоров!"
     ];
     
-    private static readonly List<string> AwakeMessages = 
+    private static readonly MessageList AwakeMessages = 
     [
         "🌿 Ты приходишь в себя и пытаешься понять, где находишься.",
         "💫 Ты медленно открываешь глаза. Голова всё ещё кружится.",
@@ -154,7 +152,7 @@ public abstract class AdventureMessages : Messages
         "☀️ Ты наконец приходишь в себя. Пора понять, что случилось."
     ];
     
-    private static readonly List<string> ItemMessages = 
+    private static readonly MessageList ItemMessages = 
     [
         "🎒 Ты находишь что-то полезное среди старых вещей.",
         "✨ Что-то блестит в траве. Похоже, тебе повезло.",
@@ -183,7 +181,7 @@ public abstract class AdventureMessages : Messages
         "🎁 Похоже, кто-то оставил тебе небольшой сюрприз."
     ];
     
-    private static readonly List<string> GoldFoundMessages = 
+    private static readonly MessageList GoldFoundMessages = 
     [
         "💰 Ты находишь несколько золотых монет на дороге.",
         "🪙 Между камнями поблёскивает чей-то потерянный кошелёк.",
@@ -207,7 +205,7 @@ public abstract class AdventureMessages : Messages
         "✨ Сегодня удача улыбается тебе. В траве находится небольшой кошелёк."
     ];
     
-    private static readonly List<string> TravelMessages = 
+    private static readonly MessageList TravelMessages = 
     [
         "🌲 Ты идёшь по старой лесной тропе. Кажется, здесь давно никто не проходил.",
         "🌅 Ты встречаешь рассвет в дороге и продолжаешь путь с новыми силами.",
@@ -254,50 +252,50 @@ public abstract class AdventureMessages : Messages
     /// <summary>
     /// Выводит случайное сообщение о потере денег.
     /// </summary>
-    public static void ShowGoldLossMessage() => ShowRandomMessage(GoldLossMessages);
+    public static void ShowGoldLossMessage() => GoldLossMessages.Show();
     
     /// <summary>
     /// Выводит случайное сообщение о том, что игроку удалось сохранить деньги.
     /// </summary>
-    public static void ShowGoldLossAttemptMessage() => ShowRandomMessage(GoldLossAttemptMessages);
+    public static void ShowGoldLossAttemptMessage() => GoldLossAttemptMessages.Show();
     
     /// <summary>
     /// Выводит случайное сообщение о находке денег.
     /// </summary>
-    public static void ShowGoldFoundMessage() => ShowRandomMessage(GoldFoundMessages);
+    public static void ShowGoldFoundMessage() => GoldFoundMessages.Show();
     
     /// <summary>
     /// Выводит случайное сообщение о том, что герой пришёл в себя после потери сознания.
     /// </summary>
-    public static void ShowAwakeMessage() => ShowRandomMessage(AwakeMessages);
+    public static void ShowAwakeMessage() => AwakeMessages.Show();
     
     /// <summary>
     /// Выводит случайное сообщение о потере сознания.
     /// </summary>
-    public static void ShowKnockOutMessage() => ShowRandomMessage(KnockOutMessages);
+    public static void ShowKnockOutMessage() => KnockOutMessages.Show();
     
     /// <summary>
     /// Выводит случайное сообщение о получении урона.
     /// </summary>
-    public static void ShowDamageMessage() => ShowRandomMessage(DamageMessages);
+    public static void ShowDamageMessage() => DamageMessages.Show();
     
     /// <summary>
     /// Выводит случайное сообщение о восстановлении здоровья.
     /// </summary>
-    public static void ShowHealMessage() => ShowRandomMessage(HealMessages);
+    public static void ShowHealMessage() => HealMessages.Show();
     
     /// <summary>
     /// Выводит случайное сообщение о том, что игрок полностью здоров и не нуждается в исцелении.
     /// </summary>
-    public static void ShowFullHealthHealMessage() => ShowRandomMessage(FullHealthHealMessages);
+    public static void ShowFullHealthHealMessage() => FullHealthHealMessages.Show();
     
     /// <summary>
     /// Выводит случайное сообщение о нахождении предмета.
     /// </summary>
-    public static void ShowItemMessage() => ShowRandomMessage(ItemMessages);
+    public static void ShowItemMessage() => ItemMessages.Show();
     
     /// <summary>
     /// Выводит случайное сообщение о спокойном путешествии.
     /// </summary>
-    public static void ShowTravelMessage() => ShowRandomMessage(TravelMessages);
+    public static void ShowTravelMessage() => TravelMessages.Show();
 }
