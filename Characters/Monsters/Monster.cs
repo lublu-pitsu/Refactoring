@@ -36,16 +36,25 @@ public abstract class Monster(string name, int health, int armor, int damage, in
 
     public virtual void Attack(Hero target, int? damage = null)
     {
-        int realDamage = damage ?? Damage;
+        int baseDamage = damage ?? Damage;
         if (!IsAlive) return;
         target.TakeDamage(realDamage);
-        if (realDamage > target.Armor)
+        int finalDamage = CalculateFinalDamage(target, baseDamage);
+        if (finalDamage > 0)
         {
+            target.TakeDamage(finalDamage);
             Messages.ShowDamageMessage();
-            Console.WriteLine($"{Name} наносит {realDamage - target.Armor} урона {target.Name}!");
+            Console.WriteLine($"{Name} наносит {finalDamage} урона {target.Name}!");
+            Console.WriteLine($"{target.Name}, здоровье {target.Health}/{target.MaxHealth}!\n");
         }
         else Messages.ShowMissMessage();
         Console.WriteLine();
+    }
+
+    protected virtual int CalculateFinalDamage(Hero target, int baseDamage)
+    {
+        int reducedDamage = baseDamage - target.Armor;
+        return reducedDamage > 0 ? reducedDamage : 0;
     }
 
     protected virtual void TakeDamage(int damage) => base.TakeDamage(damage);

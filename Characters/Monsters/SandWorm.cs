@@ -81,13 +81,8 @@ public class SandWorm(int monsterLevel)
             ItemTypes.Valuable, 160)
     ];
     
-    public override void Attack(Hero target, int? damage = null)
+    public override int CalculateFinalDamage(Hero target, int baseDamage)
     {
-        var realDamage = damage ?? Damage;
-        if (!IsAlive) return;
-        target.TakeDamage(realDamage, true);
-        Messages.ShowDamageMessage();
-        Console.WriteLine($"{Name} наносит {realDamage} урона {target.Name}!");
-        Console.WriteLine($"{target.Name}, здоровье {target.Health}/{target.MaxHealth}!\n");
+        return baseDamage;
     }
 }
