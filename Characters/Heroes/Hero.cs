@@ -24,8 +24,6 @@ public abstract class Hero : Character, IResourсeCharacter
 
     protected virtual StatGrowth StatGrowth { get; }
 
-    protected internal int Money { get; set; }
-
     public LevelProgress Level { get; } = new();
 
     protected Hero(
@@ -47,7 +45,11 @@ public abstract class Hero : Character, IResourсeCharacter
         Level.LevelUp += OnLevelUp;
     }
     
-    public List<Item> Inventory { get; } = new ();
+    private readonly Backpack _backpack = new();
+    public IReadOnlyList<Item> Inventory => _backpack.Items;
+
+    private readonly Wallet _wallet = new();
+    protected internal int Money { get; private set; }
 
     protected internal abstract string ClassName { get; }
     protected abstract string NoResourceMessage { get; }
@@ -61,18 +63,12 @@ public abstract class Hero : Character, IResourсeCharacter
     /// <summary>
     /// Добавляет предмет в инвентарь героя.
     /// </summary>
-    internal void AddItem(Item item)
-    {
-        Inventory.Add(item);
-        item.ShowDescription();
-        Console.WriteLine($"{item.Name} добавлен в инвентарь");
-        Console.WriteLine();
-    }
+    internal void AddItem(Item item) => _backpack.Add(item);
     
     /// <summary>
     /// Добавляет деньги в кошелёк героя
     /// </summary>
-    protected internal void AddMoney(int money) => Money += money;
+    protected internal void AddMoney(int money) => _wallet.Add(money);
     
     /// <summary>
     /// Выполняет атаку выбранного противника.
@@ -121,12 +117,11 @@ public abstract class Hero : Character, IResourсeCharacter
     /// <param name="spell">Заклинание, которое герой изучает.</param>
     public void LearnSpell(Spell spell)
     {
-        if (Money >= spell.NeedGold)
+        if (_wallet.TrySpend(spell.NeedGold))
         {
             LearnedSpells.Add(spell);
             SpellsToLearn.Remove(spell);
             Console.WriteLine($"Ты изучил заклинание {spell.SpellName}!");
-            RemoveMoney(spell.NeedGold);
             return;
         }
         Console.WriteLine($"Не хватило золота!");
@@ -159,23 +154,12 @@ public abstract class Hero : Character, IResourсeCharacter
     /// </summary>
     /// <param name="item">Предмет, который необходимо удалить из инвентаря.</param>
     /// <param name="_isForSelling">Указывает, удаляется ли предмет в связи с его продажей.</param>
-    public void RemoveItem(Item item, bool _isForSelling = false)
-    {
-        Inventory.Remove(item);
-        if (!_isForSelling)
-        {
-            Console.WriteLine($"{item.Name} выброшен из рюкзака\n");
-            return;
-        }
-        Money += item.Price;
-        Console.WriteLine($"Вы продали {item.Name}! Получено {item.Price} зол.\n");
-        Console.WriteLine();
-    }
+    public void RemoveItem(Item item, bool isForSelling = false) => _backpack.Remove(item, isForSelling ? _wallet : null);
     
     /// <summary>
     /// Отнимает деньги из кошелька героя
     /// </summary>
-    protected internal void RemoveMoney(int money) => Money -= money;
+    protected internal void RemoveMoney(int money) => _wallet.TrySpend(money);
     
     /// <summary>
     /// Восстанавливает начальное значение ресурса и здоровья во время спокойного путешествия игрока раз в ход
@@ -206,7 +190,7 @@ public abstract class Hero : Character, IResourсeCharacter
         if (Inventory.Count != 0)
         {
            Console.WriteLine($"🎒 Инвентарь {Name}:");
-           ShowItems(Inventory.ToArray());
+           ShowItems(Inventory);
         }
         else Console.WriteLine($"🎒 Инвентарь {Name} пуст.");
     }
@@ -215,9 +199,9 @@ public abstract class Hero : Character, IResourсeCharacter
     /// Отображает список доступных предметов.
     /// </summary>
     /// <param name="items">Массив предметов для отображения.</param>
-    public void ShowItems(Item[] items)
+    public void ShowItems(IReadOnlyList<Item> items)
     {
-        if (items.Length == 0) return;
+        if (items.Count == 0) return;
         int number = 1;
         foreach (Item item in items)
         { 
@@ -256,12 +240,5 @@ public abstract class Hero : Character, IResourсeCharacter
     /// Получает случайный предмет из списка добычи побеждённого монстра
     /// и добавляет его в инвентарь героя.
     /// </summary>
-    protected internal void TakeLoot(Monster monster)
-    {
-        Item item = monster.Loot[new Random().Next(monster.Loot.Count)];
-        Console.WriteLine($"🎁 С {monster.Name} выпал предмет: {item.Name}");
-        AddItem(item);
-    }
-    
-   
+    protected internal void TakeLoot(Monster monster) => _backpack.TakeLoot(monster);
 }
