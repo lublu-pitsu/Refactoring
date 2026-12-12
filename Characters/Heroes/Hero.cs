@@ -112,7 +112,7 @@ public abstract class Hero : Character, IResourсeCharacter
         Console.WriteLine($"Броня: {Armor}, Сила: {Strength}, Ловкость: {Agility}, Выносливость: {Stamina}, Интеллект: {Intellect}, Дух: {Spirit}");
         Console.WriteLine();
         Console.WriteLine("Известные заклинания:");
-        ShowSpells(LearnedSpells);
+        this.ShowSpells(LearnedSpells);
     }
 
     /// <summary>
@@ -195,60 +195,6 @@ public abstract class Hero : Character, IResourсeCharacter
         {
             Resource += resourceForRestoration;
             if(Resource > MaxResource) Resource = MaxResource;
-        }
-    }
-    
-    /// <summary>
-    /// Отображает список предметов, находящихся в инвентаре героя.
-    /// </summary>
-    public void ShowInventory()
-    {
-        if (Inventory.Count != 0)
-        {
-           Console.WriteLine($"🎒 Инвентарь {Name}:");
-           ShowItems(Inventory.ToArray());
-        }
-        else Console.WriteLine($"🎒 Инвентарь {Name} пуст.");
-    }
-    
-    /// <summary>
-    /// Отображает список доступных предметов.
-    /// </summary>
-    /// <param name="items">Массив предметов для отображения.</param>
-    public void ShowItems(Item[] items)
-    {
-        if (items.Length == 0) return;
-        int number = 1;
-        foreach (Item item in items)
-        { 
-            Console.Write($"{number++}. ");
-            item.ShowDescription();
-            Console.WriteLine();
-        }
-    }
-
-    /// <summary>
-    /// Выводит на экран список заклинаний с учётом режима отображения.
-    /// </summary>
-    /// <param name="spells">Список заклинаний для отображения.</param>
-    /// <param name="_isForLearning">Указывает, отображаются ли заклинания для изучения.</param>
-    public void ShowSpells(List<Spell> spells, bool _isForLearning = false)
-    {
-        var counter = 0;
-        foreach (var spell in spells)
-        {
-            counter++;
-            Console.Write($"{counter}. {spell.SpellName}   ");
-            Console.Write($"Наносит урона: {spell.GetDamage(this)}   ");
-            if (spell is { NeedResource: 0, GiveResource: 0 })
-            {
-                Console.WriteLine();
-                continue;
-            }
-            Console.WriteLine(spell.NeedResource > 0
-                ? $"Требуется: {ResourceName} {spell.NeedResource}"
-                : $"Даёт: {ResourceName} {spell.GiveResource}");
-            if (_isForLearning) Console.WriteLine($"Стоимость обучения: {spell.NeedGold} зол.   (В наличии {Money} зол.)");
         }
     }
     
