@@ -20,26 +20,11 @@ public static class EncounterSystem
     private static Hero _hero;
     
     /// <summary>
-    /// Создаёт случайного монстра для встречи с героем.
-    /// Уровень монстра определяется на основе уровня героя.
-    /// </summary>
-    /// <param name="heroLevel">Текущий уровень героя.</param>
-    /// <returns>Случайно выбранный монстр.</returns>
-    private static Monster GetRandomMonster(int heroLevel)
-    {
-        int monsterLevel = Math.Max(1, heroLevel + new Random().Next(-2, 3));
-        var monsters = MonsterCatalog.Monsters
-            .Where(x => x.MinLevel <= heroLevel && x.MaxLevel >= heroLevel).ToList();
-        return monsters[new Random().Next(monsters.Count)].Create(monsterLevel);
-    }
-
-    
-    /// <summary>
     /// Создаёт нападение случайного монстра на героя
     /// </summary>
     private static void MonsterEncounter()
     {
-        var monster = GetRandomMonster(_hero.Level.Level);
+        var monster = MonsterFactory.CreateRandom(_hero.Level.Level);
         Console.WriteLine($"Вам повстречался на пути {monster.Name}, {monster.Level} уровень");
         var battle = new Battle();
         battle.OnMonsterDefeated += monster =>
