@@ -18,109 +18,6 @@ namespace RPG_Game.World;
 public static class EncounterSystem
 {
     private static Hero _hero;
-    private static readonly List<Item> _travelItems =
-    [
-    new("Кривой рог",
-        "Небольшой рог единорога.",
-        ItemTypes.Junk,20),
-
-    new("Старая монета",
-        "Потёртая монета неизвестного происхождения.",
-        ItemTypes.Junk,10),
-
-    new("Странный камень",
-        "Гладкий камень необычного цвета. Выглядит совершенно бесполезно.",
-        ItemTypes.Junk,5),
-
-    new("Перо ворона",
-        "Большое чёрное перо.",
-        ItemTypes.Junk,7),
-
-    new("Клык зверя",
-        "Острый клык неизвестного хищника.",
-        ItemTypes.Junk,12),
-
-    new("Пучок трав",
-        "Свежие травы, собранные на лесной тропе.",
-        ItemTypes.Junk,8),
-
-    new("Старая карта",
-        "Потрёпанная карта с непонятными отметками.",
-        ItemTypes.Junk,18),
-
-    new("Ржавый ключ",
-        "Старый ключ неизвестного назначения.",
-        ItemTypes.Junk,10),
-
-    new(
-        "Кусок янтаря",
-        "Небольшой кусочек янтаря.",
-        ItemTypes.Junk,25),
-
-    new("Кроличья лапка",
-        "Старая кроличья лапка. Говорят, приносит удачу.",
-        ItemTypes.Junk,6),
-
-    new("Зуб гоблина",
-        "Небольшой кривой зуб.",
-        ItemTypes.Junk,5),
-
-    new("Осколок кристалла",
-        "Маленький полупрозрачный осколок.",
-        ItemTypes.Junk,30),
-
-    new("Старая фляга",
-        "Потрёпанная металлическая фляга.",
-        ItemTypes.Junk,12),
-
-    new("Перо совы",
-        "Мягкое серое перо.",
-        ItemTypes.Junk,6),
-
-    new("Неизвестный амулет",
-        "Небольшой амулет с непонятным символом.",
-        ItemTypes.Junk,25),
-
-    new("Костяная пуговица",
-        "Старая пуговица из кости.",
-        ItemTypes.Junk,3),
-
-    new("Красивый камень",
-        "Небольшой гладкий камень необычной формы.",
-        ItemTypes.Junk,4),
-
-    new("Сломанный медальон",
-        "Старый медальон с повреждённой застёжкой.",
-        ItemTypes.Junk,20),
-
-    new("Сухой гриб",
-        "Странный гриб, который выглядит совершенно обычным.",
-        ItemTypes.Junk,3),
-
-    new("Старая ложка",
-        "Потёртая металлическая ложка.",
-        ItemTypes.Junk,5),
-
-    new("Порванный мешочек",
-        "Старый мешочек, найденный на дороге.",
-        ItemTypes.Junk,7),
-
-    new("Кусок ткани",
-        "Небольшой кусок плотной ткани.",
-        ItemTypes.Junk,4),
-
-    new("Птичье яйцо",
-        "Небольшое яйцо, найденное в траве.",
-        ItemTypes.Junk,8),
-
-    new("Старая пряжка",
-        "Потёртая металлическая пряжка.",
-        ItemTypes.Junk,9),
-
-    new("Осколок стекла",
-        "Небольшой кусок цветного стекла.",
-        ItemTypes.Junk,5)
-];
     
     /// <summary>
     /// Создаёт случайного монстра для встречи с героем.
@@ -246,7 +143,7 @@ public static class EncounterSystem
                 break;
             case < 66:
                 AdventureMessages.ShowItemMessage();
-                Item item = _travelItems[new Random().Next(_travelItems.Count)];
+                Item item = TravelItemCatalog.Items[new Random().Next(TravelItemCatalog.Items.Count)];
                 _hero.AddItem(item);
                 break;
             case < 100:
