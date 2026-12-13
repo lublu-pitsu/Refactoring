@@ -13,8 +13,8 @@ public class Spell(string spellName)
     
     public int NeedLevel { get; init; }
     public int NeedGold { get; init; }
-    public Func<Hero, int> GetDamage { get; set; }
-    public BattleMessages Messages { get; set; } 
+    public required Func<Hero, int> GetDamage { get; set; }
+    public required BattleMessages Messages { get; set; } 
     
-    public SpellSound Sound { get; set; } 
+    public required SpellSound Sound { get; set; } 
 }
