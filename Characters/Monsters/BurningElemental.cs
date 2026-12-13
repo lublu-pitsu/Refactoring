@@ -23,7 +23,7 @@ public class BurningElemental(int monsterLevel)
     private const int FireChance = 30;
     private const int FireDamage = 20;
 
-    protected override BattleMessages Messages => new()
+    protected override BattleMessages Messages { get; } = new()
     {
         DamageMessages =
         {

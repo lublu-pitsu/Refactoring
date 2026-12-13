@@ -24,7 +24,7 @@ public class ForestTroll(int monsterLevel)
 
     private const double BerserkDamageMultiplier = 1.5;
 
-    protected override BattleMessages Messages => new()
+    protected override BattleMessages Messages { get; } = new()
     {
         DamageMessages =
         {

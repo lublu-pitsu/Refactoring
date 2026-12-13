@@ -21,7 +21,7 @@ public class Zombie(int monsterLevel)
 {
     private const int RegenerationAmount = 10;
 
-    protected override BattleMessages Messages => new()
+    protected override BattleMessages Messages { get; } = new()
     {
         DamageMessages =
         {

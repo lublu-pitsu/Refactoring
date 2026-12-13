@@ -119,7 +119,7 @@ public class Minstrel(string name)
                     Sound = new SpellSound("Sounds/Spells/Minstrel/Song_Of_Destruction_Impact.mp3", "Sounds/Spells/Minstrel/Song_Of_Destruction_Cast.mp3")
                 }];
 
-    private BattleMessages Messages => new()
+    private BattleMessages Messages { get; } = new()
     {
         HealMessages =
         {

@@ -122,7 +122,7 @@ public class Druid(string name)
     public int HealPower => (Intellect + Spirit)/2;
 
 
-    private BattleMessages Messages => new()
+    private BattleMessages Messages { get; } = new()
     {
         HealMessages =
         {

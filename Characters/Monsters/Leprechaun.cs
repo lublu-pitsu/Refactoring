@@ -21,7 +21,7 @@ public class Leprechaun(int monsterLevel)
         goldReward: ScaleStat(80, monsterLevel,2),
         level: monsterLevel)
 {
-    protected override BattleMessages Messages => new()
+    protected override BattleMessages Messages { get; } = new()
     {
         DamageMessages =
         {

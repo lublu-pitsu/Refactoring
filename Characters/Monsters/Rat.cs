@@ -18,7 +18,7 @@ public class Rat(int monsterLevel)
                 goldReward: ScaleStat(2, monsterLevel),
                 level: monsterLevel)
 {
-        protected override BattleMessages Messages => new()
+        protected override BattleMessages Messages { get; } = new()
         {
                 DamageMessages =
                 {

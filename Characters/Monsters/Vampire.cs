@@ -17,7 +17,7 @@ public class Vampire(int monsterLevel)
         goldReward: ScaleStat(20, monsterLevel),
         level: monsterLevel)
 {
-    protected override BattleMessages Messages => new()
+    protected override BattleMessages Messages { get; } = new()
     {
         DamageMessages =
         {

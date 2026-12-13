@@ -17,7 +17,7 @@ public class Leopard(int monsterLevel)
         goldReward: ScaleStat(15, monsterLevel, 2),
         level: monsterLevel)
 {
-    protected override BattleMessages Messages => new()
+    protected override BattleMessages Messages { get; } = new()
     {
         DamageMessages =
         {

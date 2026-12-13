@@ -18,7 +18,7 @@ public class Goblin(int monsterLevel)
         goldReward: ScaleStat(8, monsterLevel),
         level: monsterLevel)
 {
-    protected override BattleMessages Messages => new()
+    protected override BattleMessages Messages { get; } = new()
     {
         DamageMessages =
         {

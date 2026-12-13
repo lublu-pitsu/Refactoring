@@ -18,7 +18,7 @@ public class SandWorm(int monsterLevel)
         goldReward: ScaleStat(25, monsterLevel, 2),
         level: monsterLevel)
 {
-    protected override BattleMessages Messages => new()
+    protected override BattleMessages Messages { get; } = new()
     {
         DamageMessages =
         {
