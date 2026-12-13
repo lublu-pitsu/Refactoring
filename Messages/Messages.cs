@@ -10,7 +10,7 @@ public abstract class Messages
     /// </summary>
     protected static void ShowRandomMessage(List<string> messages)
     {
-        string message = messages[new Random().Next(messages.Count)];
+        string message = messages[Random.Shared.Next(messages.Count)];
         Console.WriteLine(message);
     }
 }

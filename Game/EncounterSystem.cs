@@ -130,10 +130,10 @@ public static class EncounterSystem
     /// <returns>Случайно выбранный монстр.</returns>
     private static Monster GetRandomMonster(int heroLevel)
     {
-        int monsterLevel = Math.Max(1, heroLevel + new Random().Next(-2, 3));
+        int monsterLevel = Math.Max(1, heroLevel + Random.Shared.Next(-2, 3));
         var monsters = MonsterCatalog.Monsters
             .Where(x => x.MinLevel <= heroLevel && x.MaxLevel >= heroLevel).ToList();
-        return monsters[new Random().Next(monsters.Count)].Create(monsterLevel);
+        return monsters[Random.Shared.Next(monsters.Count)].Create(monsterLevel);
     }
 
     
@@ -162,7 +162,7 @@ public static class EncounterSystem
     public static void StartRandomEncounter(this Hero hero, int adventureNumber)
     {
         _hero = hero;
-        var choice = new Random().Next(100);
+        var choice = Random.Shared.Next(100);
         switch (adventureNumber)
         {
             case 1:
@@ -188,7 +188,7 @@ public static class EncounterSystem
         switch (choice)
         {
             case < 33:
-                var gold = new Random().Next(2, 13);
+                var gold = Random.Shared.Next(2, 13);
                 if (_hero.Money<gold) gold = _hero.Money;
                 if (gold != 0)
                 {
@@ -201,7 +201,7 @@ public static class EncounterSystem
             case < 66: //игрок теряет немного здоровья и теряет сознание
                 AdventureMessages.ShowKnockOutMessage();
                 var health1 = _hero.MaxHealth/10;
-                var lessHealth1 = new Random().Next(health1/2,health1*2);
+                var lessHealth1 = Random.Shared.Next(health1/2,health1*2);
                 if (lessHealth1 > _hero.Health) lessHealth1 = _hero.Health-1;
                 _hero.TakeDamage(lessHealth1, true);
                 Console.WriteLine(" - " + lessHealth1 + " здоровья!");
@@ -212,7 +212,7 @@ public static class EncounterSystem
             case < 100: //игрок теряет здоровье. Если здоровья остаётся 1, то он теряет сознание
                 AdventureMessages.ShowDamageMessage();
                 var health2 = _hero.MaxHealth/10;
-                var lessHealth2 = new Random().Next(health2/3,health2*3);
+                var lessHealth2 = Random.Shared.Next(health2/3,health2*3);
                 if (lessHealth2 > _hero.Health)
                 {
                     lessHealth2 = _hero.Health-1;
@@ -238,7 +238,7 @@ public static class EncounterSystem
                 }
                 AdventureMessages.ShowHealMessage();
                 var health = _hero.MaxHealth/10;
-                var healthForRestore = new Random().Next(health/2,health*2);
+                var healthForRestore = Random.Shared.Next(health/2,health*2);
                 var needHealth = _hero.MaxHealth - _hero.Health;
                 if (needHealth < healthForRestore) healthForRestore = needHealth;
                 Console.WriteLine(" + " + healthForRestore + " здоровья!");
@@ -246,12 +246,12 @@ public static class EncounterSystem
                 break;
             case < 66:
                 AdventureMessages.ShowItemMessage();
-                Item item = _travelItems[new Random().Next(_travelItems.Count)];
+                Item item = _travelItems[Random.Shared.Next(_travelItems.Count)];
                 _hero.AddItem(item);
                 break;
             case < 100:
                 AdventureMessages.ShowGoldFoundMessage();
-                var gold = new Random().Next(2, 13);
+                var gold = Random.Shared.Next(2, 13);
                 _hero.AddMoney(gold);
                 Console.WriteLine(" +  " + gold + " золотых!");
                 break;

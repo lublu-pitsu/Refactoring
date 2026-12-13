@@ -200,7 +200,7 @@ public static class GameLoop
                 break;
             case 5:
                 _hero.DisplayHeader();
-                var random =  new Random();
+                var random =  Random.Shared;
                 _hero.StartRandomEncounter(random.Next(1, 4));
                 break;
             case 6:

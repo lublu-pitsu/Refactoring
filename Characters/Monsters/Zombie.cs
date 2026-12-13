@@ -100,7 +100,7 @@ public class Zombie(int monsterLevel)
     protected override void TakeDamage(int damage)
     {
         base.TakeDamage(damage);
-        if (damage <= Armor || new Random().Next(100) >= 30) return;
+        if (damage <= Armor || Random.Shared.Next(100) >= 30) return;
         Messages.ShowSpecialMessage();
         Console.WriteLine($"Восстанавлено {RegenerationAmount} здоровья!");
         Health += RegenerationAmount;

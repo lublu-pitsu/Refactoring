@@ -99,7 +99,7 @@ public class BurningElemental(int monsterLevel)
             Messages.ShowDamageMessage();
             Console.WriteLine($"{Name} наносит {realDamage - target.Armor} урона {target.Name}!");
             Console.WriteLine($"{target.Name}, здоровье {target.Health}/{target.MaxHealth}!");
-            var fireAttack = new Random().Next(100) < FireChance;
+            var fireAttack = Random.Shared.Next(100) < FireChance;
             if (fireAttack)
             {
                 target.TakeDamage(FireDamage, true);

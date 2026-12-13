@@ -68,7 +68,7 @@ public class Battle
                 _isRoundRunning = false;
                 break;
             case 3:
-                if (new Random().Next(100) < 50)
+                if (Random.Shared.Next(100) < 50)
                 {
                     Console.WriteLine("Вам удалось сбежать!");
                     _isBattleRunning = false;

@@ -258,7 +258,7 @@ public abstract class Hero : Character, IResourсeCharacter
     /// </summary>
     protected internal void TakeLoot(Monster monster)
     {
-        Item item = monster.Loot[new Random().Next(monster.Loot.Count)];
+        Item item = monster.Loot[Random.Shared.Next(monster.Loot.Count)];
         Console.WriteLine($"🎁 С {monster.Name} выпал предмет: {item.Name}");
         AddItem(item);
     }
